@@ -1,0 +1,78 @@
+(function () {
+  'use strict';
+  window.HAISHOKU = window.HAISHOKU || {};
+  /* =========================================================================
+     3. CSS 140 NAMED COLORS + 90+ COLLOQUIAL / DESIGN COLOR NAMES
+     ========================================================================= */
+  const CSS_AND_DESIGN_NAMES = {
+    // 140 Standard CSS Colors
+    aliceblue: '#F0F8FF', antiquewhite: '#FAEBD7', aqua: '#00FFFF', aquamarine: '#7FFFD4',
+    azure: '#F0FFFF', beige: '#F5F5DC', bisque: '#FFE4C4', black: '#000000',
+    blanchedalmond: '#FFEBCD', blue: '#0000FF', blueviolet: '#8A2BE2', brown: '#A52A2A',
+    burlywood: '#DEB887', cadetblue: '#5F9EA0', chartreuse: '#7FFF00', chocolate: '#D2691E',
+    coral: '#FF7F50', cornflowerblue: '#6495ED', cornsilk: '#FFF8DC', crimson: '#DC143C',
+    cyan: '#00FFFF', darkblue: '#00008B', darkcyan: '#008B8B', darkgoldenrod: '#B8860B',
+    darkgray: '#A9A9A9', darkgreen: '#006400', darkgrey: '#A9A9A9', darkkhaki: '#BDB76B',
+    darkmagenta: '#8B008B', darkolivegreen: '#556B2F', darkorange: '#FF8C00', darkorchid: '#9932CC',
+    darkred: '#8B0000', darksalmon: '#E9967A', darkseagreen: '#8FBC8F', darkslateblue: '#483D8B',
+    darkslategray: '#2F4F4F', darkslategrey: '#2F4F4F', darkturquoise: '#00CED1', darkviolet: '#9400D3',
+    deeppink: '#FF1493', deepskyblue: '#00BFFF', dimgray: '#696969', dimgrey: '#696969',
+    dodgerblue: '#1E90FF', firebrick: '#B22222', floralwhite: '#FFFAF0', forestgreen: '#228B22',
+    fuchsia: '#FF00FF', gainsboro: '#DCDCDC', ghostwhite: '#F8F8FF', gold: '#FFD700',
+    goldenrod: '#DAA520', gray: '#808080', green: '#008000', greenyellow: '#ADFF2F',
+    grey: '#808080', honeydew: '#F0FFF0', hotpink: '#FF69B4', indianred: '#CD5C5C',
+    indigo: '#4B0082', ivory: '#FFFFF0', khaki: '#F0E68C', lavender: '#E6E6FA',
+    lavenderblush: '#FFF0F5', lawngreen: '#7CFC00', lemonchiffon: '#FFFACD', lightblue: '#ADD8E6',
+    lightcoral: '#F08080', lightcyan: '#E0FFFF', lightgoldenrodyellow: '#FAFAD2', lightgray: '#D3D3D3',
+    lightgreen: '#90EE90', lightgrey: '#D3D3D3', lightpink: '#FFB6C1', lightsalmon: '#FFA07A',
+    lightseagreen: '#20B2AA', lightskyblue: '#87CEFA', lightslategray: '#778899', lightslategrey: '#778899',
+    lightsteelblue: '#B0C4DE', lightyellow: '#FFFFE0', lime: '#00FF00', limegreen: '#32CD32',
+    linen: '#FAF0E6', magenta: '#FF00FF', maroon: '#800000', mediumaquamarine: '#66CDAA',
+    mediumblue: '#0000CD', mediumorchid: '#BA55D3', mediumpurple: '#9370DB', mediumseagreen: '#3CB371',
+    mediumslateblue: '#7B68EE', mediumspringgreen: '#00FA9A', mediumturquoise: '#48D1CC', mediumvioletred: '#C71585',
+    midnightblue: '#191970', mintcream: '#F5FFFA', mistyrose: '#FFE4E1', moccasin: '#FFE4B5',
+    navajowhite: '#FFDEAD', navy: '#000080', oldlace: '#FDF5E6', olive: '#808000',
+    olivedrab: '#6B8E23', orange: '#FFA500', orangered: '#FF4500', orchid: '#DA70D6',
+    palegoldenrod: '#EEE8AA', palegreen: '#98FB98', paleturquoise: '#AFEEEE', palevioletred: '#DB7093',
+    papayawhip: '#FFEFD5', peachpuff: '#FFDAB9', peru: '#CD853F', pink: '#FFC0CB',
+    plum: '#DDA0DD', powderblue: '#B0E0E6', purple: '#800080', rebeccapurple: '#663399',
+    red: '#FF0000', rosybrown: '#BC8F8F', royalblue: '#4169E1', saddlebrown: '#8B4513',
+    salmon: '#FA8072', sandybrown: '#F4A460', seagreen: '#2E8B57', seashell: '#FFF5EE',
+    sienna: '#A0522D', silver: '#C0C0C0', skyblue: '#87CEEB', slateblue: '#6A5ACD',
+    slategray: '#708090', slategrey: '#708090', snow: '#FFFAFA', springgreen: '#00FF7F',
+    steelblue: '#4682B4', tan: '#D2B48C', teal: '#008080', thistle: '#D8BFD8',
+    tomato: '#FF6347', turquoise: '#40E0D0', violet: '#EE82EE', wheat: '#F5DEB3',
+    white: '#FFFFFF', whitesmoke: '#F5F5F5', yellow: '#FFFF00', yellowgreen: '#9ACD32',
+  
+    // Rich Colloquial, Editorial & Design Colors
+    terracotta: '#C85A38', sage: '#9CAF88', mustard: '#D9A426', blush: '#EAB6B9',
+    rust: '#B7410E', emerald: '#046307', cobalt: '#0047AB', cream: '#F5F0D8',
+    burgundy: '#6E1D2B', mauve: '#9B769C', ochre: '#CC8E28', ocher: '#CC8E28',
+    sand: '#D9C39E', petrol: '#0E5A68', mint: '#98D8B8', charcoal: '#323639',
+    wine: '#722F37', matcha: '#8BA863', vermilion: '#E34234', taupe: '#7E6E66',
+    aubergine: '#47223B', eggplant: '#47223B', periwinkle: '#8E99D9', celadon: '#A8CBB7',
+    saffron: '#F4C430', mahogany: '#6B2B1E', peacock: '#00737C', cerulean: '#2A85A0',
+    apricot: '#F5A664', peach: '#F6B196', lilac: '#B684C4', amber: '#E89B1E',
+    copper: '#B86B43', bronze: '#8C6239', jade: '#00A86B', moss: '#6B7D42',
+    pine: '#1F5642', umber: '#63472B', bone: '#E8E0CE', slate: '#46545E',
+    ash: '#B2B5B0', pearl: '#EAE6DF', champagne: '#EFE2C6', rose: '#D9667B',
+    dustyrose: '#C58A91', berry: '#8B2252', cranberry: '#9E1B3B', cherry: '#B81D33',
+    brick: '#A43A28', cinnamon: '#B5633B', caramel: '#C47E3A', espresso: '#3D271E',
+    mocha: '#6E5041', camel: '#C19A6B', canary: '#F4E241', lemon: '#F4E639',
+    butter: '#F6E7A1', marigold: '#EDA01E', tangerine: '#F27922', persimmon: '#EC5826',
+    burntorange: '#CC5500', burntsienna: '#A64223', forest: '#25523B', huntergreen: '#2A573B',
+    pistachio: '#7AA67C', avocado: '#6E7D34', eucalyptus: '#6B9987', seafoam: '#8CD1BE',
+    spruce: '#2B5B53', viridian: '#27825B', sky: '#7FB2DE', babyblue: '#9CC7E6',
+    denim: '#305A84', prussianblue: '#163858', midnight: '#19223B', ultramarine: '#1B3E9C',
+    sapphire: '#1D4D91', iris: '#5B4EA6', wisteria: '#A996C9', amethyst: '#8856A7',
+    mulberry: '#7A3059', scarlet: '#CC2233', ruby: '#A81C32', garnet: '#73202A',
+    oxblood: '#5C1B21', bordeaux: '#6A1F2E', carmine: '#B51D35', sepia: '#63482B',
+    greige: '#B5AEA3', stone: '#A6A297', putty: '#C9C0B1', oatmeal: '#DDD3BE',
+    chalk: '#F2EFE9', obsidian: '#1A1C1E', ink: '#1E2430', sumi: '#1C1B19',
+    offwhite: '#F7F5EE', warmwhite: '#F8F4E8', coolgray: '#949CA3', warmgray: '#9C978E',
+    olive: '#76782B', navyblue: '#1A2D54', royalblue: '#2653A8', dustyblue: '#6D88A8',
+    mossgreen: '#627641', mustardyellow: '#D49E24', terracottaorange: '#C85A38',
+    blushpink: '#EBB6BA', sagegreen: '#95AB88', forestgreen: '#22593B', deepred: '#821B26'
+  };
+  window.HAISHOKU.CSS_AND_DESIGN_NAMES = CSS_AND_DESIGN_NAMES;
+})();

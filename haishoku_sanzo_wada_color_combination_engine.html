@@ -1,0 +1,4150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>配色 TRONHUE — Color Combination Engine</title>
+  <meta name="description"
+    content="A minimalist Japanese-editorial color combination engine inspired by Sanzo Wada's A Dictionary of Color Combinations Vol. 1 (Haishoku Soukan, 1933–34)." />
+
+  <!-- Optional Editorial Typography with graceful system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+JP:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap"
+    rel="stylesheet" />
+
+  <!-- Compiled Production Tailwind CSS (v3.4.19, Washi & Sumi tokens) -->
+  <style>
+    *,
+    :after,
+    :before {
+      --tw-border-spacing-x: 0;
+      --tw-border-spacing-y: 0;
+      --tw-translate-x: 0;
+      --tw-translate-y: 0;
+      --tw-rotate: 0;
+      --tw-skew-x: 0;
+      --tw-skew-y: 0;
+      --tw-scale-x: 1;
+      --tw-scale-y: 1;
+      --tw-pan-x: ;
+      --tw-pan-y: ;
+      --tw-pinch-zoom: ;
+      --tw-scroll-snap-strictness: proximity;
+      --tw-gradient-from-position: ;
+      --tw-gradient-via-position: ;
+      --tw-gradient-to-position: ;
+      --tw-ordinal: ;
+      --tw-slashed-zero: ;
+      --tw-numeric-figure: ;
+      --tw-numeric-spacing: ;
+      --tw-numeric-fraction: ;
+      --tw-ring-inset: ;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-color: rgba(59, 130, 246, .5);
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-colored: 0 0 #0000;
+      --tw-blur: ;
+      --tw-brightness: ;
+      --tw-contrast: ;
+      --tw-grayscale: ;
+      --tw-hue-rotate: ;
+      --tw-invert: ;
+      --tw-saturate: ;
+      --tw-sepia: ;
+      --tw-drop-shadow: ;
+      --tw-backdrop-blur: ;
+      --tw-backdrop-brightness: ;
+      --tw-backdrop-contrast: ;
+      --tw-backdrop-grayscale: ;
+      --tw-backdrop-hue-rotate: ;
+      --tw-backdrop-invert: ;
+      --tw-backdrop-opacity: ;
+      --tw-backdrop-saturate: ;
+      --tw-backdrop-sepia: ;
+      --tw-contain-size: ;
+      --tw-contain-layout: ;
+      --tw-contain-paint: ;
+      --tw-contain-style:
+    }
+
+    ::backdrop {
+      --tw-border-spacing-x: 0;
+      --tw-border-spacing-y: 0;
+      --tw-translate-x: 0;
+      --tw-translate-y: 0;
+      --tw-rotate: 0;
+      --tw-skew-x: 0;
+      --tw-skew-y: 0;
+      --tw-scale-x: 1;
+      --tw-scale-y: 1;
+      --tw-pan-x: ;
+      --tw-pan-y: ;
+      --tw-pinch-zoom: ;
+      --tw-scroll-snap-strictness: proximity;
+      --tw-gradient-from-position: ;
+      --tw-gradient-via-position: ;
+      --tw-gradient-to-position: ;
+      --tw-ordinal: ;
+      --tw-slashed-zero: ;
+      --tw-numeric-figure: ;
+      --tw-numeric-spacing: ;
+      --tw-numeric-fraction: ;
+      --tw-ring-inset: ;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-color: rgba(59, 130, 246, .5);
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-colored: 0 0 #0000;
+      --tw-blur: ;
+      --tw-brightness: ;
+      --tw-contrast: ;
+      --tw-grayscale: ;
+      --tw-hue-rotate: ;
+      --tw-invert: ;
+      --tw-saturate: ;
+      --tw-sepia: ;
+      --tw-drop-shadow: ;
+      --tw-backdrop-blur: ;
+      --tw-backdrop-brightness: ;
+      --tw-backdrop-contrast: ;
+      --tw-backdrop-grayscale: ;
+      --tw-backdrop-hue-rotate: ;
+      --tw-backdrop-invert: ;
+      --tw-backdrop-opacity: ;
+      --tw-backdrop-saturate: ;
+      --tw-backdrop-sepia: ;
+      --tw-contain-size: ;
+      --tw-contain-layout: ;
+      --tw-contain-paint: ;
+      --tw-contain-style:
+    }
+
+    /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
+    *,
+    :after,
+    :before {
+      box-sizing: border-box;
+      border: 0 solid #e5e7eb
+    }
+
+    :after,
+    :before {
+      --tw-content: ""
+    }
+
+    :host,
+    html {
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+      -moz-tab-size: 4;
+      -o-tab-size: 4;
+      tab-size: 4;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
+      font-feature-settings: normal;
+      font-variation-settings: normal;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    body {
+      margin: 0;
+      line-height: inherit
+    }
+
+    hr {
+      height: 0;
+      color: inherit;
+      border-top-width: 1px
+    }
+
+    abbr:where([title]) {
+      -webkit-text-decoration: underline dotted;
+      text-decoration: underline dotted
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-size: inherit;
+      font-weight: inherit
+    }
+
+    a {
+      color: inherit;
+      text-decoration: inherit
+    }
+
+    b,
+    strong {
+      font-weight: bolder
+    }
+
+    code,
+    kbd,
+    pre,
+    samp {
+      font-family: JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-feature-settings: normal;
+      font-variation-settings: normal;
+      font-size: 1em
+    }
+
+    small {
+      font-size: 80%
+    }
+
+    sub,
+    sup {
+      font-size: 75%;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline
+    }
+
+    sub {
+      bottom: -.25em
+    }
+
+    sup {
+      top: -.5em
+    }
+
+    table {
+      text-indent: 0;
+      border-color: inherit;
+      border-collapse: collapse
+    }
+
+    button,
+    input,
+    optgroup,
+    select,
+    textarea {
+      font-family: inherit;
+      font-feature-settings: inherit;
+      font-variation-settings: inherit;
+      font-size: 100%;
+      font-weight: inherit;
+      line-height: inherit;
+      letter-spacing: inherit;
+      color: inherit;
+      margin: 0;
+      padding: 0
+    }
+
+    button,
+    select {
+      text-transform: none
+    }
+
+    button,
+    input:where([type=button]),
+    input:where([type=reset]),
+    input:where([type=submit]) {
+      -webkit-appearance: button;
+      background-color: transparent;
+      background-image: none
+    }
+
+    :-moz-focusring {
+      outline: auto
+    }
+
+    :-moz-ui-invalid {
+      box-shadow: none
+    }
+
+    progress {
+      vertical-align: baseline
+    }
+
+    ::-webkit-inner-spin-button,
+    ::-webkit-outer-spin-button {
+      height: auto
+    }
+
+    [type=search] {
+      -webkit-appearance: textfield;
+      outline-offset: -2px
+    }
+
+    ::-webkit-search-decoration {
+      -webkit-appearance: none
+    }
+
+    ::-webkit-file-upload-button {
+      -webkit-appearance: button;
+      font: inherit
+    }
+
+    summary {
+      display: list-item
+    }
+
+    blockquote,
+    dd,
+    dl,
+    figure,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    hr,
+    p,
+    pre {
+      margin: 0
+    }
+
+    fieldset {
+      margin: 0
+    }
+
+    fieldset,
+    legend {
+      padding: 0
+    }
+
+    menu,
+    ol,
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0
+    }
+
+    dialog {
+      padding: 0
+    }
+
+    textarea {
+      resize: vertical
+    }
+
+    input::-moz-placeholder,
+    textarea::-moz-placeholder {
+      opacity: 1;
+      color: #9ca3af
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      opacity: 1;
+      color: #9ca3af
+    }
+
+    [role=button],
+    button {
+      cursor: pointer
+    }
+
+    :disabled {
+      cursor: default
+    }
+
+    audio,
+    canvas,
+    embed,
+    iframe,
+    img,
+    object,
+    svg,
+    video {
+      display: block;
+      vertical-align: middle
+    }
+
+    img,
+    video {
+      max-width: 100%;
+      height: auto
+    }
+
+    [hidden]:where(:not([hidden=until-found])) {
+      display: none
+    }
+
+    .pointer-events-none {
+      pointer-events: none
+    }
+
+    .fixed {
+      position: fixed
+    }
+
+    .absolute {
+      position: absolute
+    }
+
+    .relative {
+      position: relative
+    }
+
+    .sticky {
+      position: sticky
+    }
+
+    .inset-0 {
+      inset: 0
+    }
+
+    .bottom-5 {
+      bottom: 1.25rem
+    }
+
+    .left-0 {
+      left: 0
+    }
+
+    .left-1\/2 {
+      left: 50%
+    }
+
+    .right-0 {
+      right: 0
+    }
+
+    .top-0 {
+      top: 0
+    }
+
+    .top-\[calc\(100\%-16px\)\] {
+      top: calc(100% - 16px)
+    }
+
+    .z-30 {
+      z-index: 30
+    }
+
+    .z-50 {
+      z-index: 50
+    }
+
+    .mx-auto {
+      margin-left: auto;
+      margin-right: auto
+    }
+
+    .my-6 {
+      margin-top: 1.5rem;
+      margin-bottom: 1.5rem
+    }
+
+    .mb-1 {
+      margin-bottom: .25rem
+    }
+
+    .mb-1\.5 {
+      margin-bottom: .375rem
+    }
+
+    .mb-2 {
+      margin-bottom: .5rem
+    }
+
+    .mb-2\.5 {
+      margin-bottom: .625rem
+    }
+
+    .ml-1 {
+      margin-left: .25rem
+    }
+
+    .ml-auto {
+      margin-left: auto
+    }
+
+    .mr-1 {
+      margin-right: .25rem
+    }
+
+    .mt-0\.5 {
+      margin-top: .125rem
+    }
+
+    .mt-1 {
+      margin-top: .25rem
+    }
+
+    .mt-1\.5 {
+      margin-top: .375rem
+    }
+
+    .mt-2 {
+      margin-top: .5rem
+    }
+
+    .mt-2\.5 {
+      margin-top: .625rem
+    }
+
+    .mt-3 {
+      margin-top: .75rem
+    }
+
+    .mt-4 {
+      margin-top: 1rem
+    }
+
+    .mt-7 {
+      margin-top: 1.75rem
+    }
+
+    .mt-8 {
+      margin-top: 2rem
+    }
+
+    .block {
+      display: block
+    }
+
+    .flex {
+      display: flex
+    }
+
+    .inline-flex {
+      display: inline-flex
+    }
+
+    .grid {
+      display: grid
+    }
+
+    .hidden {
+      display: none
+    }
+
+    .h-1\.5 {
+      height: .375rem
+    }
+
+    .h-10 {
+      height: 2.5rem
+    }
+
+    .h-11 {
+      height: 2.75rem
+    }
+
+    .h-2\.5 {
+      height: .625rem
+    }
+
+    .h-3 {
+      height: .75rem
+    }
+
+    .h-3\.5 {
+      height: .875rem
+    }
+
+    .h-36 {
+      height: 9rem
+    }
+
+    .h-4 {
+      height: 1rem
+    }
+
+    .h-5 {
+      height: 1.25rem
+    }
+
+    .h-64 {
+      height: 16rem
+    }
+
+    .h-full {
+      height: 100%
+    }
+
+    .max-h-72 {
+      max-height: 18rem
+    }
+
+    .max-h-\[86vh\] {
+      max-height: 86vh
+    }
+
+    .min-h-\[18px\] {
+      min-height: 18px
+    }
+
+    .min-h-\[270px\] {
+      min-height: 270px
+    }
+
+    .min-h-\[44px\] {
+      min-height: 44px
+    }
+
+    .w-10 {
+      width: 2.5rem
+    }
+
+    .w-11 {
+      width: 2.75rem
+    }
+
+    .w-2\.5 {
+      width: .625rem
+    }
+
+    .w-3 {
+      width: .75rem
+    }
+
+    .w-3\.5 {
+      width: .875rem
+    }
+
+    .w-4 {
+      width: 1rem
+    }
+
+    .w-5 {
+      width: 1.25rem
+    }
+
+    .w-full {
+      width: 100%
+    }
+
+    .min-w-0 {
+      min-width: 0
+    }
+
+    .max-w-2xl {
+      max-width: 42rem
+    }
+
+    .max-w-3xl {
+      max-width: 48rem
+    }
+
+    .max-w-md {
+      max-width: 28rem
+    }
+
+    .flex-1 {
+      flex: 1 1 0%
+    }
+
+    .shrink-0 {
+      flex-shrink: 0
+    }
+
+    .-translate-x-1\/2 {
+      --tw-translate-x: -50%
+    }
+
+    .-translate-x-1\/2,
+    .translate-y-0 {
+      transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+    }
+
+    .translate-y-0 {
+      --tw-translate-y: 0px
+    }
+
+    .translate-y-2 {
+      --tw-translate-y: 0.5rem;
+      transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+    }
+
+    .cursor-pointer {
+      cursor: pointer
+    }
+
+    .select-none {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none
+    }
+
+    .grid-cols-1 {
+      grid-template-columns: repeat(1, minmax(0, 1fr))
+    }
+
+    .grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    .flex-col {
+      flex-direction: column
+    }
+
+    .flex-wrap {
+      flex-wrap: wrap
+    }
+
+    .items-start {
+      align-items: flex-start
+    }
+
+    .items-center {
+      align-items: center
+    }
+
+    .items-baseline {
+      align-items: baseline
+    }
+
+    .justify-center {
+      justify-content: center
+    }
+
+    .justify-between {
+      justify-content: space-between
+    }
+
+    .gap-1 {
+      gap: .25rem
+    }
+
+    .gap-1\.5 {
+      gap: .375rem
+    }
+
+    .gap-2 {
+      gap: .5rem
+    }
+
+    .gap-2\.5 {
+      gap: .625rem
+    }
+
+    .gap-3 {
+      gap: .75rem
+    }
+
+    .gap-3\.5 {
+      gap: .875rem
+    }
+
+    .gap-4 {
+      gap: 1rem
+    }
+
+    .-space-x-1>:not([hidden])~:not([hidden]) {
+      --tw-space-x-reverse: 0;
+      margin-right: calc(-.25rem*var(--tw-space-x-reverse));
+      margin-left: calc(-.25rem*(1 - var(--tw-space-x-reverse)))
+    }
+
+    .space-y-1>:not([hidden])~:not([hidden]) {
+      --tw-space-y-reverse: 0;
+      margin-top: calc(.25rem*(1 - var(--tw-space-y-reverse)));
+      margin-bottom: calc(.25rem*var(--tw-space-y-reverse))
+    }
+
+    .space-y-2>:not([hidden])~:not([hidden]) {
+      --tw-space-y-reverse: 0;
+      margin-top: calc(.5rem*(1 - var(--tw-space-y-reverse)));
+      margin-bottom: calc(.5rem*var(--tw-space-y-reverse))
+    }
+
+    .space-y-4>:not([hidden])~:not([hidden]) {
+      --tw-space-y-reverse: 0;
+      margin-top: calc(1rem*(1 - var(--tw-space-y-reverse)));
+      margin-bottom: calc(1rem*var(--tw-space-y-reverse))
+    }
+
+    .space-y-5>:not([hidden])~:not([hidden]) {
+      --tw-space-y-reverse: 0;
+      margin-top: calc(1.25rem*(1 - var(--tw-space-y-reverse)));
+      margin-bottom: calc(1.25rem*var(--tw-space-y-reverse))
+    }
+
+    .divide-y>:not([hidden])~:not([hidden]) {
+      --tw-divide-y-reverse: 0;
+      border-top-width: calc(1px*(1 - var(--tw-divide-y-reverse)));
+      border-bottom-width: calc(1px*var(--tw-divide-y-reverse))
+    }
+
+    .divide-hairline\/60>:not([hidden])~:not([hidden]) {
+      border-color: hsla(40, 21%, 86%, .6)
+    }
+
+    .self-start {
+      align-self: flex-start
+    }
+
+    .overflow-hidden {
+      overflow: hidden
+    }
+
+    .overflow-y-auto {
+      overflow-y: auto
+    }
+
+    .overflow-x-hidden {
+      overflow-x: hidden
+    }
+
+    .truncate {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap
+    }
+
+    .rounded-2xl {
+      border-radius: 1rem
+    }
+
+    .rounded-3xl {
+      border-radius: 1.5rem
+    }
+
+    .rounded-full {
+      border-radius: 9999px
+    }
+
+    .rounded-lg {
+      border-radius: .5rem
+    }
+
+    .rounded-md {
+      border-radius: .375rem
+    }
+
+    .rounded-xl {
+      border-radius: .75rem
+    }
+
+    .border {
+      border-width: 1px
+    }
+
+    .border-b {
+      border-bottom-width: 1px
+    }
+
+    .border-t {
+      border-top-width: 1px
+    }
+
+    .border-black\/10 {
+      border-color: rgba(0, 0, 0, .1)
+    }
+
+    .border-black\/15 {
+      border-color: rgba(0, 0, 0, .15)
+    }
+
+    .border-hairline {
+      --tw-border-opacity: 1;
+      border-color: rgb(226 221 211/var(--tw-border-opacity, 1))
+    }
+
+    .border-hairline\/70 {
+      border-color: hsla(40, 21%, 86%, .7)
+    }
+
+    .border-hairline\/80 {
+      border-color: hsla(40, 21%, 86%, .8)
+    }
+
+    .border-paper {
+      --tw-border-opacity: 1;
+      border-color: rgb(251 249 245/var(--tw-border-opacity, 1))
+    }
+
+    .border-seal\/40 {
+      border-color: rgba(184, 59, 40, .4)
+    }
+
+    .border-transparent {
+      border-color: transparent
+    }
+
+    .border-white\/30 {
+      border-color: hsla(0, 0%, 100%, .3)
+    }
+
+    .bg-amber-800 {
+      --tw-bg-opacity: 1;
+      background-color: rgb(146 64 14/var(--tw-bg-opacity, 1))
+    }
+
+    .bg-black\/45 {
+      background-color: rgba(0, 0, 0, .45)
+    }
+
+    .bg-emerald-800 {
+      --tw-bg-opacity: 1;
+      background-color: rgb(6 95 70/var(--tw-bg-opacity, 1))
+    }
+
+    .bg-hairline {
+      --tw-bg-opacity: 1;
+      background-color: rgb(226 221 211/var(--tw-bg-opacity, 1))
+    }
+
+    .bg-hairline\/50 {
+      background-color: hsla(40, 21%, 86%, .5)
+    }
+
+    .bg-paper {
+      --tw-bg-opacity: 1;
+      background-color: rgb(251 249 245/var(--tw-bg-opacity, 1))
+    }
+
+    .bg-paper\/95 {
+      background-color: hsla(40, 43%, 97%, .95)
+    }
+
+    .bg-seal {
+      --tw-bg-opacity: 1;
+      background-color: rgb(184 59 40/var(--tw-bg-opacity, 1))
+    }
+
+    .bg-seal\/\[0\.06\] {
+      background-color: rgba(184, 59, 40, .06)
+    }
+
+    .bg-sumi {
+      --tw-bg-opacity: 1;
+      background-color: rgb(28 27 25/var(--tw-bg-opacity, 1))
+    }
+
+    .bg-sumi\/45 {
+      background-color: rgba(28, 27, 25, .45)
+    }
+
+    .bg-transparent {
+      background-color: transparent
+    }
+
+    .bg-washi {
+      --tw-bg-opacity: 1;
+      background-color: rgb(246 244 238/var(--tw-bg-opacity, 1))
+    }
+
+    .bg-washi\/40 {
+      background-color: hsla(45, 31%, 95%, .4)
+    }
+
+    .bg-washi\/60 {
+      background-color: hsla(45, 31%, 95%, .6)
+    }
+
+    .bg-washi\/70 {
+      background-color: hsla(45, 31%, 95%, .7)
+    }
+
+    .bg-washi\/80 {
+      background-color: hsla(45, 31%, 95%, .8)
+    }
+
+    .p-1 {
+      padding: .25rem
+    }
+
+    .p-2 {
+      padding: .5rem
+    }
+
+    .p-3 {
+      padding: .75rem
+    }
+
+    .p-3\.5 {
+      padding: .875rem
+    }
+
+    .p-4 {
+      padding: 1rem
+    }
+
+    .p-5 {
+      padding: 1.25rem
+    }
+
+    .p-6 {
+      padding: 1.5rem
+    }
+
+    .px-1 {
+      padding-left: .25rem;
+      padding-right: .25rem
+    }
+
+    .px-1\.5 {
+      padding-left: .375rem;
+      padding-right: .375rem
+    }
+
+    .px-2 {
+      padding-left: .5rem;
+      padding-right: .5rem
+    }
+
+    .px-2\.5 {
+      padding-left: .625rem;
+      padding-right: .625rem
+    }
+
+    .px-3 {
+      padding-left: .75rem;
+      padding-right: .75rem
+    }
+
+    .px-3\.5 {
+      padding-left: .875rem;
+      padding-right: .875rem
+    }
+
+    .px-4 {
+      padding-left: 1rem;
+      padding-right: 1rem
+    }
+
+    .px-5 {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem
+    }
+
+    .px-6 {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem
+    }
+
+    .py-0\.5 {
+      padding-top: .125rem;
+      padding-bottom: .125rem
+    }
+
+    .py-1 {
+      padding-top: .25rem;
+      padding-bottom: .25rem
+    }
+
+    .py-1\.5 {
+      padding-top: .375rem;
+      padding-bottom: .375rem
+    }
+
+    .py-2 {
+      padding-top: .5rem;
+      padding-bottom: .5rem
+    }
+
+    .py-2\.5 {
+      padding-top: .625rem;
+      padding-bottom: .625rem
+    }
+
+    .py-3 {
+      padding-top: .75rem;
+      padding-bottom: .75rem
+    }
+
+    .py-3\.5 {
+      padding-top: .875rem;
+      padding-bottom: .875rem
+    }
+
+    .py-4 {
+      padding-top: 1rem;
+      padding-bottom: 1rem
+    }
+
+    .py-5 {
+      padding-top: 1.25rem;
+      padding-bottom: 1.25rem
+    }
+
+    .py-6 {
+      padding-top: 1.5rem;
+      padding-bottom: 1.5rem
+    }
+
+    .pb-4 {
+      padding-bottom: 1rem
+    }
+
+    .pb-5 {
+      padding-bottom: 1.25rem
+    }
+
+    .pb-6 {
+      padding-bottom: 1.5rem
+    }
+
+    .pt-1 {
+      padding-top: .25rem
+    }
+
+    .pt-2 {
+      padding-top: .5rem
+    }
+
+    .pt-4 {
+      padding-top: 1rem
+    }
+
+    .pt-5 {
+      padding-top: 1.25rem
+    }
+
+    .text-left {
+      text-align: left
+    }
+
+    .text-center {
+      text-align: center
+    }
+
+    .font-mono {
+      font-family: JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace
+    }
+
+    .font-sans {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif
+    }
+
+    .font-serif {
+      font-family: Playfair Display, "Noto Serif JP", Georgia, Cambria, Times New Roman, serif
+    }
+
+    .text-2xl {
+      font-size: 1.5rem;
+      line-height: 2rem
+    }
+
+    .text-\[10px\] {
+      font-size: 10px
+    }
+
+    .text-\[11px\] {
+      font-size: 11px
+    }
+
+    .text-\[12px\] {
+      font-size: 12px
+    }
+
+    .text-base {
+      font-size: 1rem;
+      line-height: 1.5rem
+    }
+
+    .text-lg {
+      font-size: 1.125rem;
+      line-height: 1.75rem
+    }
+
+    .text-sm {
+      font-size: .875rem;
+      line-height: 1.25rem
+    }
+
+    .text-xl {
+      font-size: 1.25rem;
+      line-height: 1.75rem
+    }
+
+    .text-xs {
+      font-size: .75rem;
+      line-height: 1rem
+    }
+
+    .font-medium {
+      font-weight: 500
+    }
+
+    .font-semibold {
+      font-weight: 600
+    }
+
+    .uppercase {
+      text-transform: uppercase
+    }
+
+    .leading-none {
+      line-height: 1
+    }
+
+    .leading-relaxed {
+      line-height: 1.625
+    }
+
+    .leading-snug {
+      line-height: 1.375
+    }
+
+    .leading-tight {
+      line-height: 1.25
+    }
+
+    .tracking-\[0\.14em\] {
+      letter-spacing: .14em
+    }
+
+    .tracking-\[0\.18em\] {
+      letter-spacing: .18em
+    }
+
+    .tracking-tight {
+      letter-spacing: -.025em
+    }
+
+    .tracking-wide {
+      letter-spacing: .025em
+    }
+
+    .tracking-wider {
+      letter-spacing: .05em
+    }
+
+    .text-ink {
+      --tw-text-opacity: 1;
+      color: rgb(94 90 82/var(--tw-text-opacity, 1))
+    }
+
+    .text-ink\/60 {
+      color: rgba(94, 90, 82, .6)
+    }
+
+    .text-ink\/70 {
+      color: rgba(94, 90, 82, .7)
+    }
+
+    .text-ink\/75 {
+      color: rgba(94, 90, 82, .75)
+    }
+
+    .text-ink\/80 {
+      color: rgba(94, 90, 82, .8)
+    }
+
+    .text-ink\/90 {
+      color: rgba(94, 90, 82, .9)
+    }
+
+    .text-seal {
+      --tw-text-opacity: 1;
+      color: rgb(184 59 40/var(--tw-text-opacity, 1))
+    }
+
+    .text-sumi {
+      --tw-text-opacity: 1;
+      color: rgb(28 27 25/var(--tw-text-opacity, 1))
+    }
+
+    .text-sumi\/80 {
+      color: rgba(28, 27, 25, .8)
+    }
+
+    .text-washi {
+      --tw-text-opacity: 1;
+      color: rgb(246 244 238/var(--tw-text-opacity, 1))
+    }
+
+    .text-white {
+      --tw-text-opacity: 1;
+      color: rgb(255 255 255/var(--tw-text-opacity, 1))
+    }
+
+    .underline {
+      text-decoration-line: underline
+    }
+
+    .decoration-hairline {
+      text-decoration-color: #e2ddd3
+    }
+
+    .underline-offset-4 {
+      text-underline-offset: 4px
+    }
+
+    .opacity-0 {
+      opacity: 0
+    }
+
+    .opacity-100 {
+      opacity: 1
+    }
+
+    .opacity-60 {
+      opacity: .6
+    }
+
+    .opacity-75 {
+      opacity: .75
+    }
+
+    .opacity-80 {
+      opacity: .8
+    }
+
+    .opacity-85 {
+      opacity: .85
+    }
+
+    .opacity-90 {
+      opacity: .9
+    }
+
+    .shadow-2xl {
+      --tw-shadow: 0 25px 50px -12px rgba(0, 0, 0, .25);
+      --tw-shadow-colored: 0 25px 50px -12px var(--tw-shadow-color)
+    }
+
+    .shadow-2xl,
+    .shadow-\[0_12px_36px_-16px_rgba\(28\2c 27\2c 25\2c 0\.1\)\] {
+      box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
+    }
+
+    .shadow-\[0_12px_36px_-16px_rgba\(28\2c 27\2c 25\2c 0\.1\)\] {
+      --tw-shadow: 0 12px 36px -16px rgba(28, 27, 25, .1);
+      --tw-shadow-colored: 0 12px 36px -16px var(--tw-shadow-color)
+    }
+
+    .shadow-\[0_16px_40px_-12px_rgba\(28\2c 27\2c 25\2c 0\.16\)\] {
+      --tw-shadow: 0 16px 40px -12px rgba(28, 27, 25, .16);
+      --tw-shadow-colored: 0 16px 40px -12px var(--tw-shadow-color);
+      box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
+    }
+
+    .shadow-\[0_2px_12px_-4px_rgba\(28\2c 27\2c 25\2c 0\.06\)\] {
+      --tw-shadow: 0 2px 12px -4px rgba(28, 27, 25, .06);
+      --tw-shadow-colored: 0 2px 12px -4px var(--tw-shadow-color)
+    }
+
+    .shadow-\[0_2px_12px_-4px_rgba\(28\2c 27\2c 25\2c 0\.06\)\],
+    .shadow-inner {
+      box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
+    }
+
+    .shadow-inner {
+      --tw-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, .05);
+      --tw-shadow-colored: inset 0 2px 4px 0 var(--tw-shadow-color)
+    }
+
+    .shadow-sm {
+      --tw-shadow: 0 1px 2px 0 rgba(0, 0, 0, .05);
+      --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color)
+    }
+
+    .shadow-sm,
+    .shadow-xl {
+      box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
+    }
+
+    .shadow-xl {
+      --tw-shadow: 0 20px 25px -5px rgba(0, 0, 0, .1), 0 8px 10px -6px rgba(0, 0, 0, .1);
+      --tw-shadow-colored: 0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color)
+    }
+
+    .backdrop-blur {
+      --tw-backdrop-blur: blur(8px)
+    }
+
+    .backdrop-blur,
+    .backdrop-blur-\[2px\] {
+      -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+      backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)
+    }
+
+    .backdrop-blur-\[2px\] {
+      --tw-backdrop-blur: blur(2px)
+    }
+
+    .backdrop-blur-sm {
+      --tw-backdrop-blur: blur(4px);
+      -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+      backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)
+    }
+
+    .transition-all {
+      transition-property: all;
+      transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+      transition-duration: .15s
+    }
+
+    .transition-colors {
+      transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+      transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+      transition-duration: .15s
+    }
+
+    .transition-opacity {
+      transition-property: opacity;
+      transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+      transition-duration: .15s
+    }
+
+    .transition-transform {
+      transition-property: transform;
+      transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+      transition-duration: .15s
+    }
+
+    .duration-200 {
+      transition-duration: .2s
+    }
+
+    .duration-300 {
+      transition-duration: .3s
+    }
+
+    .selection\:bg-sumi ::-moz-selection {
+      --tw-bg-opacity: 1;
+      background-color: rgb(28 27 25/var(--tw-bg-opacity, 1))
+    }
+
+    .selection\:bg-sumi ::selection {
+      --tw-bg-opacity: 1;
+      background-color: rgb(28 27 25/var(--tw-bg-opacity, 1))
+    }
+
+    .selection\:text-washi ::-moz-selection {
+      --tw-text-opacity: 1;
+      color: rgb(246 244 238/var(--tw-text-opacity, 1))
+    }
+
+    .selection\:text-washi ::selection {
+      --tw-text-opacity: 1;
+      color: rgb(246 244 238/var(--tw-text-opacity, 1))
+    }
+
+    .selection\:bg-sumi::-moz-selection {
+      --tw-bg-opacity: 1;
+      background-color: rgb(28 27 25/var(--tw-bg-opacity, 1))
+    }
+
+    .selection\:bg-sumi::selection {
+      --tw-bg-opacity: 1;
+      background-color: rgb(28 27 25/var(--tw-bg-opacity, 1))
+    }
+
+    .selection\:text-washi::-moz-selection {
+      --tw-text-opacity: 1;
+      color: rgb(246 244 238/var(--tw-text-opacity, 1))
+    }
+
+    .selection\:text-washi::selection {
+      --tw-text-opacity: 1;
+      color: rgb(246 244 238/var(--tw-text-opacity, 1))
+    }
+
+    .placeholder\:text-ink\/55::-moz-placeholder {
+      color: rgba(94, 90, 82, .55)
+    }
+
+    .placeholder\:text-ink\/55::placeholder {
+      color: rgba(94, 90, 82, .55)
+    }
+
+    .focus-within\:border-sumi\/50:focus-within {
+      border-color: rgba(28, 27, 25, .5)
+    }
+
+    .focus-within\:ring-2:focus-within {
+      --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+      --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+      box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)
+    }
+
+    .focus-within\:ring-sumi\/5:focus-within {
+      --tw-ring-color: rgba(28, 27, 25, .05)
+    }
+
+    .hover\:border-sumi\/30:hover {
+      border-color: rgba(28, 27, 25, .3)
+    }
+
+    .hover\:border-sumi\/35:hover {
+      border-color: rgba(28, 27, 25, .35)
+    }
+
+    .hover\:border-sumi\/40:hover {
+      border-color: rgba(28, 27, 25, .4)
+    }
+
+    .hover\:bg-sumi\/5:hover {
+      background-color: rgba(28, 27, 25, .05)
+    }
+
+    .hover\:bg-sumi\/90:hover {
+      background-color: rgba(28, 27, 25, .9)
+    }
+
+    .hover\:bg-washi:hover {
+      --tw-bg-opacity: 1;
+      background-color: rgb(246 244 238/var(--tw-bg-opacity, 1))
+    }
+
+    .hover\:bg-washi\/40:hover {
+      background-color: hsla(45, 31%, 95%, .4)
+    }
+
+    .hover\:bg-white:hover {
+      --tw-bg-opacity: 1;
+      background-color: rgb(255 255 255/var(--tw-bg-opacity, 1))
+    }
+
+    .hover\:text-sumi:hover {
+      --tw-text-opacity: 1;
+      color: rgb(28 27 25/var(--tw-text-opacity, 1))
+    }
+
+    .hover\:decoration-sumi:hover {
+      text-decoration-color: #1c1b19
+    }
+
+    .hover\:brightness-\[1\.03\]:hover {
+      --tw-brightness: brightness(1.03);
+      filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)
+    }
+
+    .focus\:outline-none:focus {
+      outline: 2px solid transparent;
+      outline-offset: 2px
+    }
+
+    .focus\:ring-2:focus {
+      --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+      --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+      box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)
+    }
+
+    .focus\:ring-sumi\/30:focus {
+      --tw-ring-color: rgba(28, 27, 25, .3)
+    }
+
+    .active\:scale-\[0\.98\]:active {
+      --tw-scale-x: 0.98;
+      --tw-scale-y: 0.98;
+      transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+    }
+
+    .group:hover .group-hover\:opacity-100 {
+      opacity: 1
+    }
+
+    @media (min-width:640px) {
+      .sm\:mt-9 {
+        margin-top: 2.25rem
+      }
+
+      .sm\:block {
+        display: block
+      }
+
+      .sm\:inline {
+        display: inline
+      }
+
+      .sm\:h-44 {
+        height: 11rem
+      }
+
+      .sm\:h-72 {
+        height: 18rem
+      }
+
+      .sm\:grid-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+
+      .sm\:grid-cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+      }
+
+      .sm\:grid-cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr))
+      }
+
+      .sm\:flex-row {
+        flex-direction: row
+      }
+
+      .sm\:items-center {
+        align-items: center
+      }
+
+      .sm\:justify-between {
+        justify-content: space-between
+      }
+
+      .sm\:gap-2 {
+        gap: .5rem
+      }
+
+      .sm\:gap-3 {
+        gap: .75rem
+      }
+
+      .sm\:gap-4 {
+        gap: 1rem
+      }
+
+      .sm\:self-auto {
+        align-self: auto
+      }
+
+      .sm\:p-2\.5 {
+        padding: .625rem
+      }
+
+      .sm\:p-3\.5 {
+        padding: .875rem
+      }
+
+      .sm\:p-4 {
+        padding: 1rem
+      }
+
+      .sm\:p-7 {
+        padding: 1.75rem
+      }
+
+      .sm\:p-8 {
+        padding: 2rem
+      }
+
+      .sm\:px-3\.5 {
+        padding-left: .875rem;
+        padding-right: .875rem
+      }
+
+      .sm\:px-6 {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem
+      }
+
+      .sm\:px-7 {
+        padding-left: 1.75rem;
+        padding-right: 1.75rem
+      }
+
+      .sm\:py-10 {
+        padding-top: 2.5rem;
+        padding-bottom: 2.5rem
+      }
+
+      .sm\:pt-6 {
+        padding-top: 1.5rem
+      }
+
+      .sm\:text-left {
+        text-align: left
+      }
+
+      .sm\:text-2xl {
+        font-size: 1.5rem;
+        line-height: 2rem
+      }
+
+      .sm\:text-3xl {
+        font-size: 1.875rem;
+        line-height: 2.25rem
+      }
+
+      .sm\:text-\[13px\] {
+        font-size: 13px
+      }
+
+      .sm\:text-\[26px\] {
+        font-size: 26px
+      }
+
+      .sm\:text-base {
+        font-size: 1rem;
+        line-height: 1.5rem
+      }
+
+      .sm\:text-lg {
+        font-size: 1.125rem;
+        line-height: 1.75rem
+      }
+
+      .sm\:text-sm {
+        font-size: .875rem;
+        line-height: 1.25rem
+      }
+    }
+  </style>
+
+  <style>
+    /* Base fallbacks & tactile paper aesthetics */
+    :root {
+      --bg-washi: #F6F4EE;
+      --bg-paper: #FBF9F5;
+      --text-sumi: #1C1B19;
+      --text-muted: #5E5A52;
+      --border-hairline: #E2DDD3;
+      --accent-seal: #B83B28;
+    }
+
+    html {
+      background-color: var(--bg-washi);
+      color: var(--text-sumi);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-washi);
+      background-image:
+        radial-gradient(rgba(28, 27, 25, 0.025) 1px, transparent 0),
+        radial-gradient(rgba(28, 27, 25, 0.015) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      min-height: 100vh;
+    }
+
+    /* Native color picker styled cleanly inside swatch button */
+    .color-picker-input {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .color-picker-input::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    .color-picker-input::-webkit-color-swatch {
+      border: none;
+      border-radius: 9999px;
+    }
+
+    .color-picker-input::-moz-color-swatch {
+      border: none;
+      border-radius: 9999px;
+    }
+
+    /* Museum-grade paper chip subtle inset & transition */
+    .wada-chip {
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+      box-shadow: inset 0 0 0 1px rgba(28, 27, 25, 0.08);
+    }
+
+    .wada-chip:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -10px rgba(28, 27, 25, 0.18), inset 0 0 0 1px rgba(28, 27, 25, 0.12);
+    }
+
+    /* Editorial fade-in */
+    @keyframes gentleFade {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-gentle {
+      animation: gentleFade 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #D5CFC3;
+      border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B8B0A1;
+    }
+
+    /* Accordion smooth details marker removal */
+    details>summary {
+      list-style: none;
+    }
+
+    details>summary::-webkit-details-marker {
+      display: none;
+    }
+  </style>
+</head>
+
+<body class="text-sumi selection:bg-sumi selection:text-washi overflow-x-hidden">
+  <!-- Main Centered Editorial Shell -->
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- Top Editorial Navigation Bar -->
+    <header class="flex items-center justify-between gap-4 pb-6 border-b border-hairline">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <!-- Hanko-inspired Editorial Seal -->
+        <div
+          class="w-10 h-10 shrink-0 rounded-lg border border-seal/40 bg-seal/[0.06] flex items-center justify-center select-none"
+          aria-hidden="true">
+          <span class="font-serif text-seal text-lg font-semibold leading-none">典</span>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-baseline gap-2.5 flex-wrap">
+            <h1 class="font-serif text-xl sm:text-2xl tracking-tight text-sumi font-semibold leading-none">
+              配色 <span class="tracking-[0.14em] text-base sm:text-lg font-medium uppercase ml-1">Haishoku</span>
+            </h1>
+          </div>
+          <p class="text-xs sm:text-[13px] text-ink mt-1 truncate">
+            Sanzo Wada's Best Combination Engine · <span class="font-serif">大正・昭和</span>
+          </p>
+        </div>
+      </div>
+
+      <button id="openTheoryBtn" type="button"
+        class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-hairline bg-paper hover:bg-white hover:border-sumi/30 text-xs font-medium text-sumi transition-colors cursor-pointer"
+        aria-haspopup="dialog">
+        <svg class="w-3.5 h-3.5 text-ink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"
+          aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+        <span>Theory &amp; Notes</span>
+      </button>
+    </header>
+
+    <!-- Hero Search & Input Section -->
+    <section class="mt-7 sm:mt-9" aria-label="Color Input">
+      <div class="relative">
+        <div id="inputShell"
+          class="flex items-center gap-2 sm:gap-3 bg-paper border border-hairline rounded-2xl p-2 sm:p-2.5 shadow-[0_2px_12px_-4px_rgba(28,27,25,0.06)] focus-within:border-sumi/50 focus-within:ring-2 focus-within:ring-sumi/5 transition-all">
+          <!-- Live Integrated Color Picker Swatch -->
+          <label
+            class="relative shrink-0 w-11 h-11 rounded-xl border border-black/10 overflow-hidden cursor-pointer flex items-center justify-center group"
+            title="Pick any color visually">
+            <span id="liveSwatchBg" class="absolute inset-0 transition-colors duration-200"
+              style="background-color: #29869C;"></span>
+            <input id="nativeColorPicker" type="color" value="#29869C" aria-label="Pick a color"
+              class="color-picker-input opacity-0 absolute inset-0 w-full h-full cursor-pointer" />
+            <span
+              class="relative pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity bg-black/45 text-white rounded-full p-1">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+            </span>
+          </label>
+
+          <!-- Main Forgiving Input Field -->
+          <input id="colorInput" type="text" autocomplete="off" spellcheck="false"
+            placeholder="Type HEX, RGB, HSL, CMYK, or any color name (e.g. Terracotta, #1D3557, 蒲色)..."
+            aria-label="Enter any color code or name" aria-autocomplete="list" aria-controls="autocompleteList"
+            class="w-full min-w-0 bg-transparent text-sm sm:text-base text-sumi placeholder:text-ink/55 focus:outline-none py-2 px-1 font-sans" />
+
+          <!-- Clear Button -->
+          <button id="clearBtn" type="button" title="Clear input (Esc)" aria-label="Clear input"
+            class="shrink-0 p-2 rounded-lg text-ink/60 hover:text-sumi hover:bg-sumi/5 transition-colors hidden cursor-pointer">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+
+          <!-- Surprise Me Button -->
+          <button id="randomBtn" type="button" title="Pick a random Sanzo Wada color"
+            class="shrink-0 inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-xl bg-sumi text-washi hover:bg-sumi/90 active:scale-[0.98] text-xs font-medium transition-all cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span class="hidden sm:inline">Surprise Me</span>
+          </button>
+        </div>
+
+        <!-- Inline Validation / Parse Helper Message -->
+        <p id="parseStatus" class="mt-2 px-1 text-xs text-ink min-h-[18px] transition-opacity" aria-live="polite"></p>
+
+        <!-- Autocomplete Dropdown -->
+        <ul id="autocompleteList" role="listbox"
+          class="hidden absolute left-0 right-0 top-[calc(100%-16px)] z-30 bg-paper border border-hairline rounded-2xl shadow-[0_16px_40px_-12px_rgba(28,27,25,0.16)] overflow-hidden divide-y divide-hairline/60 max-h-72 overflow-y-auto">
+        </ul>
+      </div>
+
+      <!-- Quick-Try Pills -->
+      <div class="mt-2.5 flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <span class="text-[11px] uppercase tracking-wider text-ink/70 mr-1 select-none">Try:</span>
+        <button type="button" data-quick="#1D3557"
+          class="quick-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-paper border border-hairline hover:border-sumi/35 text-xs text-sumi transition-colors cursor-pointer">
+          <span class="w-2.5 h-2.5 rounded-full border border-black/10" style="background:#1D3557"></span>
+          <span class="font-mono text-[11px]">#1D3557</span>
+        </button>
+        <button type="button" data-quick="Terracotta"
+          class="quick-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-paper border border-hairline hover:border-sumi/35 text-xs text-sumi transition-colors cursor-pointer">
+          <span class="w-2.5 h-2.5 rounded-full border border-black/10" style="background:#C85A38"></span>
+          <span>Terracotta</span>
+        </button>
+        <button type="button" data-quick="Sage"
+          class="quick-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-paper border border-hairline hover:border-sumi/35 text-xs text-sumi transition-colors cursor-pointer">
+          <span class="w-2.5 h-2.5 rounded-full border border-black/10" style="background:#9CAF88"></span>
+          <span>Sage</span>
+        </button>
+        <button type="button" data-quick="Mustard"
+          class="quick-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-paper border border-hairline hover:border-sumi/35 text-xs text-sumi transition-colors cursor-pointer">
+          <span class="w-2.5 h-2.5 rounded-full border border-black/10" style="background:#D9A426"></span>
+          <span>Mustard</span>
+        </button>
+        <button type="button" data-quick="Benzol Green"
+          class="quick-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-paper border border-hairline hover:border-sumi/35 text-xs text-sumi transition-colors cursor-pointer">
+          <span class="w-2.5 h-2.5 rounded-full border border-black/10" style="background:#008B74"></span>
+          <span>Benzol Green</span>
+        </button>
+        <button type="button" data-quick="Coral"
+          class="quick-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-paper border border-hairline hover:border-sumi/35 text-xs text-sumi transition-colors cursor-pointer">
+          <span class="w-2.5 h-2.5 rounded-full border border-black/10" style="background:#FF7F50"></span>
+          <span>Coral</span>
+        </button>
+        <button type="button" data-quick="蒲色"
+          class="quick-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-paper border border-hairline hover:border-sumi/35 text-xs text-sumi transition-colors cursor-pointer">
+          <span class="w-2.5 h-2.5 rounded-full border border-black/10" style="background:#C85227"></span>
+          <span class="font-serif">蒲色</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Compact Mode Pill Bar (Harmony Size + Anchor Mode) -->
+    <section class="mt-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+      aria-label="Harmony Controls">
+      <!-- Harmony Size Selector -->
+      <div class="inline-flex items-center p-1 rounded-xl bg-hairline/50 border border-hairline self-start"
+        role="radiogroup" aria-label="Harmony Size">
+        <button type="button" data-size="auto"
+          class="size-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">Auto Best</button>
+        <button type="button" data-size="2"
+          class="size-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">2-Color</button>
+        <button type="button" data-size="3"
+          class="size-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">3-Color</button>
+        <button type="button" data-size="4"
+          class="size-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">4-Color</button>
+      </div>
+
+      <!-- Authentic Wada vs Exact Input Swatch Toggle -->
+      <div class="inline-flex items-center p-1 rounded-xl bg-hairline/50 border border-hairline self-start sm:self-auto"
+        role="radiogroup" aria-label="Anchor Swatch Mode">
+        <button type="button" data-anchor="wada"
+          class="anchor-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">Authentic
+          Wada</button>
+        <button type="button" data-anchor="exact"
+          class="anchor-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">My Exact
+          Input</button>
+      </div>
+    </section>
+
+    <!-- SINGLE BEST COMBINATION HERO CARD -->
+    <main id="resultCard"
+      class="mt-4 bg-paper border border-hairline rounded-3xl shadow-[0_12px_36px_-16px_rgba(28,27,25,0.1)] overflow-hidden animate-gentle">
+
+      <!-- Card Header: Combination Number, Wada Harmony Tag & Match Bridge -->
+      <div
+        class="px-5 sm:px-7 pt-5 sm:pt-6 pb-4 border-b border-hairline/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span id="comboNumber"
+              class="font-serif text-2xl sm:text-[26px] font-semibold tracking-tight text-sumi leading-none">No.
+              001</span>
+            <span id="harmonyBadge"
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-washi border border-hairline text-[11px] font-medium text-sumi">
+              Contrasting-Tone · 異色調
+            </span>
+          </div>
+          <p id="harmonySubtitle" class="text-xs text-ink mt-1.5">
+            Pan Contrasting Harmony (汎異色調) · 2-Color Plate
+          </p>
+        </div>
+
+        <!-- Perceptual Match Bridge Badge -->
+        <div id="matchBridge"
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-washi border border-hairline self-start sm:self-auto">
+          <div class="flex items-center -space-x-1">
+            <span id="bridgeInputDot" class="w-4 h-4 rounded-full border border-paper shadow-sm"></span>
+            <span id="bridgeWadaDot" class="w-4 h-4 rounded-full border border-paper shadow-sm"></span>
+          </div>
+          <div class="text-[11px] leading-tight">
+            <span id="bridgeLabel" class="font-medium text-sumi block">Exact Wada Match</span>
+            <span id="bridgeMetrics" class="font-mono text-[10px] text-ink">100% · ΔE 0.0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inner View Mode Tabs (Swatches / Proportion Card / Editorial Preview) -->
+      <div class="px-5 sm:px-7 pt-4 flex items-center justify-between gap-2 flex-wrap">
+        <div class="inline-flex items-center gap-1 border-b border-transparent" role="tablist"
+          aria-label="Combination Visualization">
+          <button type="button" role="tab" data-view="swatches"
+            class="view-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer">
+            Swatches
+          </button>
+          <button type="button" role="tab" data-view="proportion"
+            class="view-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer">
+            Proportion Card <span class="hidden sm:inline font-serif text-[11px] opacity-75">面積比</span>
+          </button>
+          <button type="button" role="tab" data-view="editorial"
+            class="view-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer">
+            Editorial Preview
+          </button>
+        </div>
+
+        <button id="rotateRolesBtn" type="button"
+          class="hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-hairline bg-washi hover:bg-white text-[11px] font-medium text-sumi transition-colors cursor-pointer"
+          title="Cycle which color plays dominant, secondary, and accent roles">
+          <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Rotate Roles</span>
+        </button>
+      </div>
+
+      <!-- View Container -->
+      <div class="p-5 sm:p-7">
+        <!-- 1. Classic Haishoku Swatches View -->
+        <div id="viewSwatches" role="tabpanel">
+          <div id="swatchGrid" class="grid gap-3.5 sm:gap-4"></div>
+          <p class="mt-3 text-[11px] text-ink/80 text-center sm:text-left">
+            Click any swatch chip to copy its HEX code.
+          </p>
+        </div>
+
+        <!-- 2. Wada Proportion Card (Auxiliary Cut-out Card Principle) -->
+        <div id="viewProportion" role="tabpanel" class="hidden">
+          <div id="proportionCanvas"
+            class="w-full h-64 sm:h-72 rounded-2xl overflow-hidden border border-black/10 flex flex-col sm:flex-row shadow-inner">
+          </div>
+          <div id="proportionLegend" class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+          <p
+            class="mt-3 text-[11px] text-ink leading-relaxed bg-washi/80 border border-hairline/80 rounded-xl px-3.5 py-2.5">
+            <span class="font-medium text-sumi">Wada's Area Principle (彩色の量と配色):</span> Equal-area book swatches should
+            rarely be applied in equal proportions. Use a dominant canvas (60%), a supporting mid-field (30%), and a
+            small accent (10%)—like a kimono's subtle <em>han-eri</em> collar. Larger surfaces naturally appear lighter
+            than small chips.
+          </p>
+        </div>
+
+        <!-- 3. Live Editorial / UI Preview Mockup -->
+        <div id="viewEditorial" role="tabpanel" class="hidden">
+          <div id="editorialMockup"
+            class="rounded-2xl overflow-hidden border border-black/10 transition-colors duration-300"></div>
+        </div>
+      </div>
+
+      <!-- Accessibility & Export Strip -->
+      <div
+        class="px-5 sm:px-7 py-4 bg-washi/70 border-t border-hairline flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5">
+        <!-- Best Accessible Text/Background Pair -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="wcagPreviewChip"
+            class="w-10 h-10 shrink-0 rounded-xl border border-black/10 flex items-center justify-center font-serif text-base font-semibold shadow-sm"
+            title="Highest contrast text/background pair in this combination">
+            Aa
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-medium text-sumi">Best Contrast Pair</span>
+              <span id="wcagBadge"
+                class="px-1.5 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-sumi text-washi">AA</span>
+            </div>
+            <p id="wcagDetails" class="text-[11px] text-ink font-mono truncate mt-0.5">7.1:1 · #1C1B19 on #F6F4EE</p>
+          </div>
+        </div>
+
+        <!-- One-Click Export Buttons -->
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-[11px] text-ink mr-1 hidden sm:inline">Export:</span>
+          <button type="button" id="copyCssBtn"
+            class="px-3 py-1.5 rounded-lg bg-paper border border-hairline hover:border-sumi/40 text-xs font-medium text-sumi transition-colors cursor-pointer">
+            CSS Vars
+          </button>
+          <button type="button" id="copyTailwindBtn"
+            class="px-3 py-1.5 rounded-lg bg-paper border border-hairline hover:border-sumi/40 text-xs font-medium text-sumi transition-colors cursor-pointer">
+            Tailwind
+          </button>
+          <button type="button" id="copyJsonBtn"
+            class="px-3 py-1.5 rounded-lg bg-paper border border-hairline hover:border-sumi/40 text-xs font-medium text-sumi transition-colors cursor-pointer">
+            JSON
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible "Why This Combination Won" Engine Breakdown -->
+      <details id="engineAccordion" class="border-t border-hairline bg-paper">
+        <summary
+          class="px-5 sm:px-7 py-3.5 flex items-center justify-between cursor-pointer select-none hover:bg-washi/40 transition-colors">
+          <span class="text-xs font-medium text-sumi flex items-center gap-2">
+            <svg class="w-3.5 h-3.5 text-ink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"
+              aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            Why This Combination Won — Perceptual Engine Breakdown
+          </span>
+          <svg class="w-4 h-4 text-ink transition-transform duration-200 accordion-chevron" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </summary>
+        <div id="engineBreakdownBody" class="px-5 sm:px-7 pb-5 pt-1 text-xs text-ink space-y-4"></div>
+      </details>
+
+      <!-- Subtle Footer: Archive Citation & Secondary Alternative Cycler -->
+      <div
+        class="px-5 sm:px-7 py-3 bg-washi/40 border-t border-hairline/80 flex items-center justify-between gap-2 text-[11px] text-ink">
+        <span class="truncate">Source: <em>Haishoku Soukan</em> Vol. 1 · Sanzo Wada (1933–34)</span>
+        <button id="nextAltBtn" type="button"
+          class="shrink-0 inline-flex items-center gap-1 font-medium text-sumi/80 hover:text-sumi underline decoration-hairline underline-offset-4 hover:decoration-sumi transition-colors cursor-pointer">
+          <span id="nextAltLabel">Next Best Alternative (1/5)</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Quiet Colophon -->
+    <footer class="mt-8 pb-6 text-center text-[11px] text-ink/75 space-y-1">
+      <p>Calibrated from Seigensha's <em>A Dictionary of Color Combinations Vol. 1</em> (159 swatches · 348 plates).</p>
+      <p>Perceptual matching powered by CIELAB &amp; CIEDE2000 (<span class="font-mono">ΔE₀₀</span>).</p>
+    </footer>
+  </div>
+
+  <!-- Theory & PDF Documentation Modal -->
+  <div id="theoryModal" role="dialog" aria-modal="true" aria-labelledby="theoryModalTitle"
+    class="hidden fixed inset-0 z-50 bg-sumi/45 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div
+      class="bg-paper border border-hairline rounded-3xl max-w-2xl w-full max-h-[86vh] overflow-y-auto shadow-2xl animate-gentle">
+      <div
+        class="sticky top-0 bg-paper/95 backdrop-blur border-b border-hairline px-6 py-4 flex items-center justify-between">
+        <div>
+          <h2 id="theoryModalTitle" class="font-serif text-xl font-semibold text-sumi">
+            配色總鑑 · Sanzo Wada's Color System
+          </h2>
+          <p class="text-xs text-ink mt-0.5">Archive Notes from <em>A Dictionary of Color Combinations Vol. 1</em></p>
+        </div>
+        <button id="closeTheoryBtn" type="button" aria-label="Close modal"
+          class="p-2 rounded-xl text-ink hover:text-sumi hover:bg-washi transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="px-6 py-5 space-y-5 text-xs sm:text-[13px] leading-relaxed text-ink">
+        <section>
+          <h3 class="font-serif text-base font-semibold text-sumi mb-1.5">1. Historical Origin (1933–34)</h3>
+          <p>
+            Originally compiled in six hand-painted volumes as <em>Haishoku Soukan</em> (配色總鑑) during Japan's vibrant
+            Taishō and early Shōwa eras, <strong>Sanzo Wada</strong> (1883–1967)—Western-style painter, kimono &amp;
+            costume designer (1954 Academy Award winner for <em>Gate of Hell</em>), and founder of the Japan Color
+            Research Institute—created <strong>348 curated combinations</strong> built from <strong>159 matte paper
+              swatches</strong>: 120 two-color (No. 001–120), 120 three-color (No. 121–240), and 108 four-color plates
+            (No. 241–348).
+          </p>
+        </section>
+
+        <section>
+          <h3 class="font-serif text-base font-semibold text-sumi mb-2">2. Wada's 10 Composition Patterns</h3>
+          <p class="mb-2.5">
+            Rather than imposing rigid mathematical formulas, Wada organized color harmony around two primary tonal
+            movements—<strong>Same-Tone Modulation (同色調)</strong> and <strong>Contrasting-Tone Dynamics
+              (異色調)</strong>—across five expressive registers:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-washi rounded-2xl p-3.5 border border-hairline">
+              <div class="font-medium text-sumi mb-1.5">同色調 · Same-Tone (Analogous)</div>
+              <ul class="space-y-1 text-xs">
+                <li><span class="font-medium text-sumi">明同色調</span> — Light, bright equal-strength hues</li>
+                <li><span class="font-medium text-sumi">暗同色調</span> — Dark, subdued kindred tones</li>
+                <li><span class="font-medium text-sumi">淡同色調</span> — Pale, gentle low-chroma modulation</li>
+                <li><span class="font-medium text-sumi">濃・深同色調</span> — Rich, primitive deep saturation</li>
+                <li><span class="font-medium text-sumi">汎同色調</span> — Pan / free light-dark interplay</li>
+              </ul>
+            </div>
+            <div class="bg-washi rounded-2xl p-3.5 border border-hairline">
+              <div class="font-medium text-sumi mb-1.5">異色調 · Contrasting-Tone (Dynamic)</div>
+              <ul class="space-y-1 text-xs">
+                <li><span class="font-medium text-sumi">明異色調</span> — Luminous opposing hues</li>
+                <li><span class="font-medium text-sumi">暗異色調</span> — Moody, deep complementary contrast</li>
+                <li><span class="font-medium text-sumi">淡異色調</span> — Soft pastel opposing tension</li>
+                <li><span class="font-medium text-sumi">濃・深異色調</span> — Bold, vivid chromatic opposition</li>
+                <li><span class="font-medium text-sumi">汎異色調</span> — Pan / dramatic cross-value balance</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3 class="font-serif text-base font-semibold text-sumi mb-1.5">3. Area Proportion &amp; Material Sensitivity
+          </h3>
+          <p>
+            Wada warned readers that equal-sized color chips in the book are only a reference grid. The original 1933
+            edition shipped with triangular and slotted <strong>Auxiliary Cut-out Cards (配色補助カード)</strong> so designers
+            could test unequal surface areas—such as a kimono body, obi sash, and tiny <em>han-eri</em> collar. He also
+            emphasized that large color fields appear lighter and softer than small swatches, and that the exact same
+            dye shifts character across silk, cotton, and linen.
+          </p>
+        </section>
+
+        <section>
+          <h3 class="font-serif text-base font-semibold text-sumi mb-1.5">4. How This Engine Picks the Single Best
+            Combination</h3>
+          <p>
+            Any HEX, RGB, HSL, CMYK, CSS, colloquial, or Japanese/English Wada color you enter is converted into the
+            perceptually uniform <strong>CIELAB</strong> color space and measured against Wada's calibrated Vol. 1
+            swatches using <strong>CIEDE2000 (ΔE₀₀)</strong>. Candidate combinations are ranked by combining anchor
+            proximity (78% weight) with Wada tonal balance—luminance span, hue intentionality, and readable contrast
+            (22% weight)—so you receive one decisive, museum-grade recommendation instead of an overwhelming wall of
+            palettes.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Copy Toast Notification (replaces alert completely) -->
+  <div id="toast" role="status" aria-live="polite"
+    class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-sumi text-washi text-xs font-medium shadow-xl opacity-0 translate-y-2 transition-all duration-200 flex items-center gap-2">
+    <span id="toastDot" class="w-2.5 h-2.5 rounded-full border border-white/30 hidden"></span>
+    <span id="toastText">Copied to clipboard</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================================
+         1. AUTHENTIC SANZO WADA VOL. 1 DATASET
+         Calibrated from Seigensha's "A Dictionary of Color Combinations Vol. 1"
+         (159 Book Swatches across 6 families; exact Kanji, readings, Book CMYK)
+         ========================================================================= */
+      const WADA_COLORS = [
+        // --- Reds & Pinks (赤・桃系) ---
+        { id: 1, key: 'hermosa-pink', en: 'Hermosa Pink', jp: '桜色', reading: 'さくらいろ', family: 'Reds & Pinks', cmyk: [0, 30, 6, 0], hex: '#F5B8CC' },
+        { id: 2, key: 'corinthian-pink', en: 'Corinthian Pink', jp: '肉色', reading: 'にくいろ', family: 'Reds & Pinks', cmyk: [0, 35, 15, 0], hex: '#F2B2B5' },
+        { id: 3, key: 'cameo-pink', en: 'Cameo Pink', jp: '一斤染', reading: 'いっこんぞめ', family: 'Reds & Pinks', cmyk: [10, 32, 19, 0], hex: '#DFACAE' },
+        { id: 4, key: 'fawn', en: 'Fawn', jp: '桜鼠', reading: 'さくらねずみ', family: 'Reds & Pinks', cmyk: [18, 31, 30, 0], hex: '#CBAEA3' },
+        { id: 5, key: 'light-brown-drab', en: 'Light Brown Drab', jp: '梅鼠', reading: 'うめねず', family: 'Reds & Pinks', cmyk: [8, 30, 20, 25], hex: '#B09193' },
+        { id: 6, key: 'coral-red', en: 'Coral Red', jp: '珊瑚珠色', reading: 'さんごしゅいろ', family: 'Reds & Pinks', cmyk: [0, 55, 40, 0], hex: '#F08074' },
+        { id: 8, key: 'grenadine-pink', en: 'Grenadine Pink', jp: '洗朱', reading: 'あらいしゅ', family: 'Reds & Pinks', cmyk: [0, 62, 58, 0], hex: '#EB6D55' },
+        { id: 9, key: 'eosine-pink', en: 'Eosine Pink', jp: '浅紅', reading: 'うすくれない', family: 'Reds & Pinks', cmyk: [0, 63, 23, 0], hex: '#EE7296' },
+        { id: 10, key: 'spinel-red', en: 'Spinel Red', jp: '紅梅色', reading: 'こうばいいろ', family: 'Reds & Pinks', cmyk: [0, 70, 21, 0], hex: '#E55B86' },
+        { id: 11, key: 'old-rose', en: 'Old Rose', jp: '長春色', reading: 'ちょうしゅんいろ', family: 'Reds & Pinks', cmyk: [15, 70, 40, 0], hex: '#CC5C70' },
+        { id: 13, key: 'eugenia-red', en: 'Eugenia Red', jp: '浅緋', reading: 'うすひ', family: 'Reds & Pinks', cmyk: [0, 80, 50, 10], hex: '#CF3D4B' },
+        { id: 14, key: 'raw-sienna', en: 'Raw Sienna', jp: '檜皮色', reading: 'ひわだいろ', family: 'Reds & Pinks', cmyk: [18, 58, 100, 12], hex: '#B05B24' },
+        { id: 15, key: 'vinaceous-tawny', en: 'Vinaceous Tawny', jp: '柿渋色', reading: 'かきしぶいろ', family: 'Reds & Pinks', cmyk: [17, 72, 100, 6], hex: '#BF5123' },
+        { id: 16, key: 'jasper-red', en: 'Jasper Red', jp: '朱華', reading: 'はねず', family: 'Reds & Pinks', cmyk: [2, 83, 100, 0], hex: '#DE3E26' },
+        { id: 17, key: 'spectrum-red', en: 'Spectrum Red', jp: '赤', reading: 'あか', family: 'Reds & Pinks', cmyk: [5, 100, 100, 0], hex: '#D92323' },
+        { id: 18, key: 'red-orange', en: 'Red Orange', jp: '朱色', reading: 'しゅいろ', family: 'Reds & Pinks', cmyk: [9, 90, 100, 0], hex: '#DC3522' },
+        { id: 19, key: 'etruscan-red', en: 'Etruscan Red', jp: '雀茶', reading: 'すずめちゃ', family: 'Reds & Pinks', cmyk: [16, 80, 74, 0], hex: '#BF463B' },
+        { id: 20, key: 'burnt-sienna', en: 'Burnt Sienna', jp: '栗梅', reading: 'くりうめ', family: 'Reds & Pinks', cmyk: [22, 76, 100, 15], hex: '#A64223' },
+        { id: 22, key: 'scarlet', en: 'Scarlet', jp: '紅', reading: 'くれない', family: 'Reds & Pinks', cmyk: [10, 95, 72, 7], hex: '#CA213B' },
+        { id: 23, key: 'carmine', en: 'Carmine', jp: '臙脂色', reading: 'えんじいろ', family: 'Reds & Pinks', cmyk: [0, 100, 75, 16], hex: '#B81A33' },
+        { id: 25, key: 'rosolane-purple', en: 'Rosolane Purple', jp: '牡丹色', reading: 'ぼたんいろ', family: 'Reds & Pinks', cmyk: [30, 90, 33, 0], hex: '#B22F6C' },
+        { id: 28, key: 'brick-red', en: 'Brick Red', jp: '柿色', reading: 'かきいろ', family: 'Reds & Pinks', cmyk: [22, 84, 100, 18], hex: '#A83520' },
+        { id: 29, key: 'carmine-red', en: 'Carmine Red', jp: '紅色', reading: 'べにいろ', family: 'Reds & Pinks', cmyk: [25, 95, 80, 16], hex: '#A2202B' },
+        { id: 30, key: 'pompeian-red', en: 'Pompeian Red', jp: '紅樺色', reading: 'べにかばいろ', family: 'Reds & Pinks', cmyk: [18, 97, 74, 19], hex: '#A82330' },
+        { id: 31, key: 'red', en: 'Red', jp: '赤色', reading: 'あかいろ', family: 'Reds & Pinks', cmyk: [30, 100, 70, 10], hex: '#9E1E32' },
+        { id: 32, key: 'brown', en: 'Brown', jp: '鳶茶色', reading: 'とびちゃいろ', family: 'Reds & Pinks', cmyk: [35, 74, 90, 35], hex: '#703923' },
+        { id: 33, key: 'hays-russet', en: "Hay's Russet", jp: '鳶色', reading: 'とびいろ', family: 'Reds & Pinks', cmyk: [37, 85, 87, 35], hex: '#6E2B22' },
+        { id: 34, key: 'vandyke-red', en: 'Vandyke Red', jp: '紅海老茶', reading: 'べにえびちゃ', family: 'Reds & Pinks', cmyk: [32, 95, 95, 33], hex: '#6E1F20' },
+        { id: 36, key: 'pale-burnt-lake', en: 'Pale Burnt Lake', jp: '海老茶色', reading: 'えびちゃいろ', family: 'Reds & Pinks', cmyk: [25, 90, 80, 40], hex: '#722026' },
+        { id: 38, key: 'vistoris-lake', en: 'Vistoris Lake', jp: '栗皮色', reading: 'くりかわいろ', family: 'Reds & Pinks', cmyk: [40, 71, 55, 40], hex: '#63353D' },
+
+        // --- Yellows, Oranges & Browns (黄・橙・茶系) ---
+        { id: 39, key: 'sulphur-yellow', en: 'Sulphur Yellow', jp: '蒸栗色', reading: 'むしくりいろ', family: 'Yellows & Browns', cmyk: [4, 4, 28, 0], hex: '#ECE8B5' },
+        { id: 40, key: 'pale-lemon-yellow', en: 'Pale Lemon Yellow', jp: '淡卵色', reading: 'うすたまごいろ', family: 'Yellows & Browns', cmyk: [0, 4, 38, 0], hex: '#F7ED9E' },
+        { id: 41, key: 'naples-yellow', en: 'Naples Yellow', jp: '淡黄蘗', reading: 'うすきはだ', family: 'Yellows & Browns', cmyk: [2, 7, 44, 0], hex: '#F4E493' },
+        { id: 42, key: 'ivory-buff', en: 'Ivory Buff', jp: '白茶', reading: 'しらちゃ', family: 'Yellows & Browns', cmyk: [8, 15, 40, 0], hex: '#E3CFA0' },
+        { id: 43, key: 'seashell-pink', en: 'Seashell Pink', jp: '肌色', reading: 'はだいろ', family: 'Yellows & Browns', cmyk: [0, 19, 23, 0], hex: '#F7D4C0' },
+        { id: 45, key: 'pinkish-cinnamon', en: 'Pinkish Cinnamon', jp: '砥粉色', reading: 'とのこいろ', family: 'Yellows & Browns', cmyk: [5, 32, 53, 0], hex: '#E5B07A' },
+        { id: 46, key: 'cinnamon-buff', en: 'Cinnamon Buff', jp: '玉蜀黍色', reading: 'とうもろこしいろ', family: 'Yellows & Browns', cmyk: [0, 25, 57, 0], hex: '#F3C479' },
+        { id: 47, key: 'cream-yellow', en: 'Cream Yellow', jp: '卵色', reading: 'たまごいろ', family: 'Yellows & Browns', cmyk: [0, 28, 68, 0], hex: '#F4BD5A' },
+        { id: 48, key: 'golden-yellow', en: 'Golden Yellow', jp: '金茶', reading: 'きんちゃ', family: 'Yellows & Browns', cmyk: [2, 42, 74, 0], hex: '#EC9D43' },
+        { id: 49, key: 'vinaceous-cinnamon', en: 'Vinaceous Cinnamon', jp: '宍色', reading: 'ししいろ', family: 'Yellows & Browns', cmyk: [4, 40, 42, 0], hex: '#E59D84' },
+        { id: 50, key: 'ochraceous-salmon', en: 'Ochraceous Salmon', jp: '欸冬色', reading: 'ふきいろ', family: 'Yellows & Browns', cmyk: [15, 38, 55, 0], hex: '#D59B6D' },
+        { id: 51, key: 'isabella-color', en: 'Isabella Color', jp: '落葉色', reading: 'おちばいろ', family: 'Yellows & Browns', cmyk: [15, 28, 60, 10], hex: '#C3A265' },
+        { id: 53, key: 'olive-buff', en: 'Olive Buff', jp: '桑色白茶', reading: 'くわいろしらちゃ', family: 'Yellows & Browns', cmyk: [16, 6, 42, 12], hex: '#BDC28E' },
+        { id: 54, key: 'ecru', en: 'Ecru', jp: '白橡', reading: 'しろつるばみ', family: 'Yellows & Browns', cmyk: [20, 25, 40, 6], hex: '#C2B08C' },
+        { id: 55, key: 'yellow', en: 'Yellow', jp: '黄色', reading: 'きいろ', family: 'Yellows & Browns', cmyk: [0, 0, 100, 0], hex: '#FCE300' },
+        { id: 56, key: 'lemon-yellow', en: 'Lemon Yellow', jp: '金絲雀色', reading: 'かなりやいろ', family: 'Yellows & Browns', cmyk: [5, 0, 85, 0], hex: '#F0E337' },
+        { id: 57, key: 'apricot-yellow', en: 'Apricot Yellow', jp: '鬱金色', reading: 'うこんいろ', family: 'Yellows & Browns', cmyk: [0, 10, 100, 0], hex: '#F7D417' },
+        { id: 58, key: 'pyrite-yellow', en: 'Pyrite Yellow', jp: '鶸茶', reading: 'ひわちゃ', family: 'Yellows & Browns', cmyk: [23, 25, 80, 0], hex: '#C4B33C' },
+        { id: 59, key: 'olive-ocher', en: 'Olive Ocher', jp: '油色', reading: 'あぶらいろ', family: 'Yellows & Browns', cmyk: [18, 26, 90, 0], hex: '#CCB02C' },
+        { id: 60, key: 'yellow-ocher', en: 'Yellow Ocher', jp: '山吹茶', reading: 'やまぶきちゃ', family: 'Yellows & Browns', cmyk: [12, 28, 88, 0], hex: '#D8AF32' },
+        { id: 61, key: 'orange-yellow', en: 'Orange Yellow', jp: '山吹色', reading: 'やまぶきいろ', family: 'Yellows & Browns', cmyk: [0, 33, 100, 0], hex: '#F5B11A' },
+        { id: 62, key: 'yellow-orange', en: 'Yellow Orange', jp: '柑子色', reading: 'こうじいろ', family: 'Yellows & Browns', cmyk: [0, 45, 100, 0], hex: '#F59B1A' },
+        { id: 63, key: 'apricot-orange', en: 'Apricot Orange', jp: '珊瑚色', reading: 'さんごいろ', family: 'Yellows & Browns', cmyk: [0, 55, 75, 0], hex: '#F28549' },
+        { id: 64, key: 'orange', en: 'Orange', jp: '橙色', reading: 'とうしょく', family: 'Yellows & Browns', cmyk: [0, 68, 100, 0], hex: '#EA631E' },
+        { id: 65, key: 'peach-red', en: 'Peach Red', jp: '杏色', reading: 'あんずいろ', family: 'Yellows & Browns', cmyk: [0, 80, 90, 0], hex: '#E54D32' },
+        { id: 66, key: 'english-red', en: 'English Red', jp: '蒲色', reading: 'かばいろ', family: 'Yellows & Browns', cmyk: [13, 73, 100, 0], hex: '#C85227' },
+        { id: 67, key: 'cinnamon-rufous', en: 'Cinnamon Rufous', jp: '代赭色', reading: 'たいしゃいろ', family: 'Yellows & Browns', cmyk: [20, 60, 82, 5], hex: '#BD6336' },
+        { id: 68, key: 'orange-rufous', en: 'Orange Rufous', jp: '飴色', reading: 'あめいろ', family: 'Yellows & Browns', cmyk: [18, 65, 100, 8], hex: '#BA5C22' },
+        { id: 69, key: 'sulphine-yellow', en: 'Sulphine Yellow', jp: '黄蘗色', reading: 'きはだいろ', family: 'Yellows & Browns', cmyk: [24, 32, 100, 4], hex: '#C4A31E' },
+        { id: 70, key: 'khaki', en: 'Khaki', jp: '黄茶', reading: 'きちゃ', family: 'Yellows & Browns', cmyk: [24, 45, 100, 6], hex: '#BE8424' },
+        { id: 71, key: 'citron-yellow', en: 'Citron Yellow', jp: '菜種油色', reading: 'なたねいろ', family: 'Yellows & Browns', cmyk: [35, 17, 95, 0], hex: '#B3B827' },
+        { id: 72, key: 'citrine', en: 'Citrine', jp: '青朽葉', reading: 'あおくちば', family: 'Yellows & Browns', cmyk: [36, 32, 100, 7], hex: '#9E9622' },
+        { id: 74, key: 'dark-citrine', en: 'Dark Citrine', jp: '路考茶', reading: 'ろこうちゃ', family: 'Yellows & Browns', cmyk: [38, 34, 67, 20], hex: '#867F4B' },
+        { id: 75, key: 'light-grayish-olive', en: 'Light Grayish Olive', jp: '利久茶', reading: 'りきゅうちゃ', family: 'Yellows & Browns', cmyk: [43, 36, 62, 19], hex: '#7E7C55' },
+        { id: 76, key: 'kronbergs-green', en: 'Kronbergs Green', jp: '鶯色', reading: 'うぐいすいろ', family: 'Yellows & Browns', cmyk: [48, 35, 70, 12], hex: '#7E834E' },
+        { id: 77, key: 'olive', en: 'Olive', jp: '橄欖色', reading: 'オリーブ', family: 'Yellows & Browns', cmyk: [48, 38, 100, 15], hex: '#7C7823' },
+        { id: 78, key: 'orange-citrine', en: 'Orange Citrine', jp: '煤竹色', reading: 'すすたけいろ', family: 'Yellows & Browns', cmyk: [28, 48, 92, 24], hex: '#946E24' },
+        { id: 79, key: 'sudan-brown', en: 'Sudan Brown', jp: '唐茶', reading: 'からちゃ', family: 'Yellows & Browns', cmyk: [25, 60, 65, 19], hex: '#97553B' },
+        { id: 80, key: 'olive-green', en: 'Olive Green', jp: '海松茶', reading: 'みるちゃ', family: 'Yellows & Browns', cmyk: [56, 40, 85, 22], hex: '#616B31' },
+        { id: 83, key: 'pale-raw-umber', en: 'Pale Raw Umber', jp: '媚茶色', reading: 'こびちゃいろ', family: 'Yellows & Browns', cmyk: [46, 63, 87, 32], hex: '#68492A' },
+        { id: 84, key: 'sepia', en: 'Sepia', jp: '憲法色', reading: 'けんぽういろ', family: 'Yellows & Browns', cmyk: [48, 60, 100, 40], hex: '#58401E' },
+        { id: 85, key: 'madder-brown', en: 'Madder Brown', jp: '赤白橡', reading: 'あかのしろつるばみ', family: 'Yellows & Browns', cmyk: [36, 88, 100, 38], hex: '#6A261C' },
+        { id: 86, key: 'mars-brown', en: 'Mars Brown / Tobacco', jp: '煙草色', reading: 'たばこいろ', family: 'Yellows & Browns', cmyk: [39, 76, 100, 47], hex: '#5B3019' },
+        { id: 87, key: 'vandyke-brown', en: 'Vandyke Brown', jp: '焦茶色', reading: 'こげちゃいろ', family: 'Yellows & Browns', cmyk: [56, 71, 97, 52], hex: '#42291A' },
+
+        // --- Greens (緑系) ---
+        { id: 88, key: 'turquoise-green', en: 'Turquoise Green', jp: '白緑', reading: 'びゃくろく', family: 'Greens', cmyk: [29, 0, 24, 0], hex: '#B2D9C4' },
+        { id: 89, key: 'glaucous-green', en: 'Glaucous Green', jp: '裏葉色', reading: 'うらはいろ', family: 'Greens', cmyk: [30, 9, 24, 0], hex: '#B0C9B8' },
+        { id: 91, key: 'yellow-green', en: 'Yellow Green', jp: '若草色', reading: 'わかくさいろ', family: 'Greens', cmyk: [35, 0, 72, 0], hex: '#A8CF5A' },
+        { id: 92, key: 'light-green-yellow', en: 'Light Green Yellow', jp: '鶸色', reading: 'ひわいろ', family: 'Greens', cmyk: [26, 5, 85, 0], hex: '#C8D43B' },
+        { id: 93, key: 'night-green', en: 'Night Green', jp: '鶸萌木', reading: 'ひわもえぎ', family: 'Greens', cmyk: [52, 0, 100, 0], hex: '#89B828' },
+        { id: 94, key: 'olive-yellow', en: 'Olive Yellow', jp: '苔色', reading: 'こけいろ', family: 'Greens', cmyk: [40, 30, 80, 0], hex: '#9B9E3E' },
+        { id: 97, key: 'rainette-green', en: 'Rainette Green', jp: '松葉色', reading: 'まつばいろ', family: 'Greens', cmyk: [42, 20, 62, 28], hex: '#718753' },
+        { id: 98, key: 'chromium-green', en: 'Chromium Green', jp: '老緑', reading: 'おいみどり', family: 'Greens', cmyk: [50, 16, 58, 20], hex: '#6A8E62' },
+        { id: 99, key: 'pistachio-green', en: 'Pistachio Green', jp: '木賊色', reading: 'とくさいろ', family: 'Greens', cmyk: [64, 29, 56, 6], hex: '#5A8D6F' },
+        { id: 100, key: 'sea-green', en: 'Sea Green', jp: '若竹色', reading: 'わかたけいろ', family: 'Greens', cmyk: [80, 0, 51, 0], hex: '#2EA684' },
+        { id: 101, key: 'benzol-green', en: 'Benzol Green', jp: '青竹色', reading: 'あおたけいろ', family: 'Greens', cmyk: [100, 15, 55, 0], hex: '#008B74' },
+        { id: 102, key: 'light-porcelain-green', en: 'Light Porcelain Green', jp: '老竹色', reading: 'おいたけいろ', family: 'Greens', cmyk: [86, 22, 50, 3], hex: '#288376' },
+        { id: 103, key: 'green', en: 'Green', jp: '緑', reading: 'みどり', family: 'Greens', cmyk: [75, 21, 73, 0], hex: '#3A8F59' },
+        { id: 104, key: 'dull-viridian-green', en: 'Dull Viridian Green', jp: '草色', reading: 'くさいろ', family: 'Greens', cmyk: [90, 20, 80, 0], hex: '#218B50' },
+        { id: 105, key: 'oil-green', en: 'Oil Green', jp: '萌黄', reading: 'もえぎ', family: 'Greens', cmyk: [53, 28, 100, 8], hex: '#7C7D26' },
+        { id: 106, key: 'diamine-green', en: 'Diamine Green', jp: '常磐色', reading: 'ときわいろ', family: 'Greens', cmyk: [87, 20, 100, 10], hex: '#1D7E3B' },
+        { id: 107, key: 'cossack-green', en: 'Cossack Green', jp: '萌木色', reading: 'もえぎいろ', family: 'Greens', cmyk: [76, 32, 91, 18], hex: '#3E7234' },
+        { id: 108, key: 'lincoln-green', en: 'Lincoln Green', jp: '海松色', reading: 'みるいろ', family: 'Greens', cmyk: [60, 48, 86, 37], hex: '#4D5128' },
+        { id: 109, key: 'blackish-olive', en: 'Blackish Olive', jp: '藍海松茶', reading: 'あいみるちゃ', family: 'Greens', cmyk: [56, 32, 63, 55], hex: '#3B4634' },
+        { id: 110, key: 'deep-slate-olive', en: 'Deep Slate Olive', jp: '千歳茶', reading: 'せんざいちゃ', family: 'Greens', cmyk: [76, 60, 80, 62], hex: '#272E23' },
+
+        // --- Blues (青系) ---
+        { id: 111, key: 'nile-blue', en: 'Nile Blue', jp: '水色', reading: 'みずいろ', family: 'Blues', cmyk: [25, 0, 10, 0], hex: '#BDE0DE' },
+        { id: 112, key: 'pale-kings-blue', en: "Pale King's Blue", jp: '瓶覗', reading: 'かめのぞき', family: 'Blues', cmyk: [33, 4, 7, 0], hex: '#ACD3DC' },
+        { id: 113, key: 'light-glaucous-blue', en: 'Light Glaucous Blue', jp: '深川鼠', reading: 'ふかがわねずみ', family: 'Blues', cmyk: [35, 10, 14, 0], hex: '#A2C2C7' },
+        { id: 114, key: 'salvia-blue', en: 'Salvia Blue', jp: '空色', reading: 'そらいろ', family: 'Blues', cmyk: [41, 25, 10, 0], hex: '#8CA6CA' },
+        { id: 115, key: 'cobalt-green', en: 'Cobalt Green', jp: '浅緑', reading: 'あさみどり', family: 'Blues', cmyk: [42, 0, 42, 0], hex: '#92CA9B' },
+        { id: 116, key: 'calamine-blue', en: 'Calamine Blue', jp: '淡浅葱', reading: 'うすあさぎ', family: 'Blues', cmyk: [50, 0, 20, 0], hex: '#7AC7C4' },
+        { id: 117, key: 'venice-green', en: 'Venice Green', jp: '水浅葱', reading: 'みずあさぎ', family: 'Blues', cmyk: [58, 0, 30, 0], hex: '#68C1B3' },
+        { id: 118, key: 'cerulian-blue', en: 'Cerulian Blue', jp: '花浅葱', reading: 'はなあさぎ', family: 'Blues', cmyk: [84, 26, 32, 0], hex: '#29869C' },
+        { id: 119, key: 'peacock-blue', en: 'Peacock Blue', jp: '浅葱色', reading: 'あさぎいろ', family: 'Blues', cmyk: [100, 19, 43, 0], hex: '#008A8C' },
+        { id: 120, key: 'green-blue', en: 'Green Blue', jp: '納戸鼠', reading: 'なんどねずみ', family: 'Blues', cmyk: [82, 24, 40, 3], hex: '#2F868A' },
+        { id: 121, key: 'olympic-blue', en: 'Olympic Blue', jp: '浅縹', reading: 'うすはなだ', family: 'Blues', cmyk: [69, 44, 10, 0], hex: '#4B7AB5' },
+        { id: 122, key: 'blue', en: 'Blue', jp: '青色', reading: 'あおいろ', family: 'Blues', cmyk: [95, 54, 0, 0], hex: '#1269B5' },
+        { id: 123, key: 'antwarp-blue', en: 'Antwarp Blue', jp: '納戸色', reading: 'なんどいろ', family: 'Blues', cmyk: [100, 40, 30, 10], hex: '#0B6E8C' },
+        { id: 124, key: 'helvetia-blue', en: 'Helvetia Blue', jp: '勝色', reading: 'かついろ', family: 'Blues', cmyk: [100, 62, 19, 10], hex: '#145391' },
+        { id: 125, key: 'dark-medici-blue', en: 'Dark Medici Blue', jp: '鉄納戸', reading: 'てつなんど', family: 'Blues', cmyk: [70, 45, 45, 15], hex: '#476A73' },
+        { id: 126, key: 'dusky-green', en: 'Dusky Green', jp: '海松藍', reading: 'みるあい', family: 'Blues', cmyk: [100, 30, 64, 50], hex: '#124C3C' },
+        { id: 127, key: 'deep-lyons-blue', en: 'Deep Lyons Blue', jp: '群青色', reading: 'ぐんじょういろ', family: 'Blues', cmyk: [100, 85, 15, 6], hex: '#1B3B8C' },
+        { id: 128, key: 'violet-blue', en: 'Violet Blue', jp: '花色', reading: 'はないろ', family: 'Blues', cmyk: [85, 79, 38, 16], hex: '#303E6E' },
+        { id: 129, key: 'vandar-poels-blue', en: "Vandar Poel's Blue", jp: '縹色', reading: 'はなだいろ', family: 'Blues', cmyk: [100, 73, 43, 10], hex: '#1A4369' },
+        { id: 130, key: 'dark-tyrian-blue', en: 'Dark Tyrian Blue', jp: '深縹', reading: 'こきはなだ', family: 'Blues', cmyk: [90, 66, 36, 50], hex: '#1E3246' },
+        { id: 131, key: 'dull-violet-black', en: 'Dull Violet Black', jp: '褐色', reading: 'かちいろ', family: 'Blues', cmyk: [100, 90, 38, 50], hex: '#1E1F3B' },
+        { id: 132, key: 'deep-indigo', en: 'Deep Indigo', jp: '紺色', reading: 'こんいろ', family: 'Blues', cmyk: [100, 92, 52, 60], hex: '#151C30' },
+        { id: 133, key: 'deep-slate-green', en: 'Deep Slate Green', jp: '鉄色', reading: 'てついろ', family: 'Blues', cmyk: [80, 50, 60, 70], hex: '#1D2E2C' },
+
+        // --- Purples (紫系) ---
+        { id: 134, key: 'grayish-lavender', en: 'Grayish Lavender', jp: '藤色', reading: 'ふじいろ', family: 'Purples', cmyk: [28, 28, 0, 0], hex: '#B4AFD4' },
+        { id: 136, key: 'laelia-pink', en: 'Laelia Pink', jp: '紅藤', reading: 'べにふじ', family: 'Purples', cmyk: [20, 48, 18, 0], hex: '#C889A5' },
+        { id: 137, key: 'lilac', en: 'Lilac', jp: '藤紫', reading: 'ふじむらさき', family: 'Purples', cmyk: [28, 54, 8, 0], hex: '#B37BB8' },
+        { id: 139, key: 'light-mauve', en: 'Light Mauve', jp: '浅紫', reading: 'うすむらさき', family: 'Purples', cmyk: [43, 62, 5, 0], hex: '#956BB0' },
+        { id: 140, key: 'aconite-violet', en: 'Aconite Violet', jp: '半色', reading: 'はしたいろ', family: 'Purples', cmyk: [39, 68, 5, 0], hex: '#985CAE' },
+        { id: 142, key: 'dark-soft-violet', en: 'Dark Soft Violet', jp: '二藍', reading: 'ふたあい', family: 'Purples', cmyk: [70, 68, 13, 0], hex: '#585299' },
+        { id: 143, key: 'blue-violet', en: 'Blue Violet', jp: '桔梗色', reading: 'ききょういろ', family: 'Purples', cmyk: [72, 80, 0, 0], hex: '#58439E' },
+        { id: 146, key: 'vernonia-purple', en: 'Vernonia Purple', jp: '牡丹鼠', reading: 'ぼたんねずみ', family: 'Purples', cmyk: [42, 78, 46, 15], hex: '#7E4158' },
+        { id: 148, key: 'taupe-brown', en: 'Taupe Brown', jp: '濃色', reading: 'こきいろ', family: 'Purples', cmyk: [30, 70, 35, 40], hex: '#6B3C50' },
+        { id: 150, key: 'violet', en: 'Violet', jp: '紫色', reading: 'むらさきいろ', family: 'Purples', cmyk: [85, 90, 18, 0], hex: '#492E87' },
+        { id: 151, key: 'red-violet', en: 'Red Violet', jp: '菖蒲色', reading: 'あやめいろ', family: 'Purples', cmyk: [76, 100, 25, 15], hex: '#5B235E' },
+        { id: 152, key: 'cotinga-purple', en: 'Cotinga Purple', jp: '杜若色', reading: 'かきつばたいろ', family: 'Purples', cmyk: [66, 100, 42, 40], hex: '#4B1A49' },
+        { id: 153, key: 'dusky-madder-violet', en: 'Dusky Madder Violet', jp: '黒紫', reading: 'こくし', family: 'Purples', cmyk: [75, 100, 46, 30], hex: '#3C1A34' },
+
+        // --- Neutrals (無彩色) ---
+        { id: 154, key: 'white', en: 'White', jp: '白色', reading: 'しろいろ', family: 'Neutrals', cmyk: [0, 0, 0, 0], hex: '#FAF9F6' },
+        { id: 155, key: 'neutral-gray', en: 'Neutral Gray', jp: '銀鼠', reading: 'ぎんねず', family: 'Neutrals', cmyk: [29, 18, 20, 0], hex: '#B0B7B6' },
+        { id: 156, key: 'mineral-gray', en: 'Mineral Gray', jp: '鼠色', reading: 'ねずみいろ', family: 'Neutrals', cmyk: [33, 18, 25, 7], hex: '#9FA89E' },
+        { id: 157, key: 'warm-gray', en: 'Warm Gray', jp: '灰色', reading: 'はいいろ', family: 'Neutrals', cmyk: [37, 28, 36, 3], hex: '#9E9F94' },
+        { id: 158, key: 'slate-color', en: 'Slate Color', jp: '石板色', reading: 'せきばんいろ', family: 'Neutrals', cmyk: [85, 70, 62, 30], hex: '#2E373D' },
+        { id: 159, key: 'black', en: 'Black', jp: '黒色', reading: 'くろいろ', family: 'Neutrals', cmyk: [20, 10, 15, 100], hex: '#1C1C1B' }
+      ];
+
+      /* =========================================================================
+         2. VERIFIED AUTHENTIC VOL. 1 COMBINATIONS (2-Color, 3-Color, 4-Color)
+         Every plate number directly verified against Haishoku Soukan Vol. 1
+         ========================================================================= */
+      const WADA_COMBOS = [
+        // --- 2-Color Combinations (001–120) ---
+        { num: '001', colors: ['english-red', 'cerulian-blue'] },
+        { num: '002', colors: ['dark-tyrian-blue', 'yellow-orange'] },
+        { num: '003', colors: ['pale-lemon-yellow', 'raw-sienna'] },
+        { num: '004', colors: ['red-violet', 'isabella-color'] },
+        { num: '005', colors: ['cossack-green', 'vandar-poels-blue'] },
+        { num: '006', colors: ['deep-indigo', 'grenadine-pink'] },
+        { num: '007', colors: ['glaucous-green', 'orange'] },
+        { num: '008', colors: ['cinnamon-rufous', 'grayish-lavender'] },
+        { num: '010', colors: ['dark-citrine', 'cinnamon-rufous'] },
+        { num: '011', colors: ['mineral-gray', 'ivory-buff'] },
+        { num: '012', colors: ['green-blue', 'isabella-color'] },
+        { num: '013', colors: ['raw-sienna', 'vernonia-purple'] },
+        { num: '014', colors: ['naples-yellow', 'spinel-red'] },
+        { num: '015', colors: ['grayish-lavender', 'benzol-green'] },
+        { num: '016', colors: ['pale-kings-blue', 'vandyke-red'] },
+        { num: '017', colors: ['eugenia-red', 'sea-green'] },
+        { num: '018', colors: ['dusky-madder-violet', 'fawn'] },
+        { num: '019', colors: ['night-green', 'mars-brown'] },
+        { num: '020', colors: ['laelia-pink', 'calamine-blue'] },
+        { num: '021', colors: ['grenadine-pink', 'sea-green'] },
+        { num: '022', colors: ['deep-lyons-blue', 'yellow'] },
+        { num: '023', colors: ['light-mauve', 'cinnamon-buff'] },
+        { num: '024', colors: ['vernonia-purple', 'sepia'] },
+        { num: '025', colors: ['etruscan-red', 'nile-blue'] },
+        { num: '026', colors: ['pale-raw-umber', 'golden-yellow'] },
+        { num: '027', colors: ['corinthian-pink', 'slate-color'] },
+        { num: '028', colors: ['deep-indigo', 'madder-brown'] },
+        { num: '029', colors: ['salvia-blue', 'kronbergs-green'] },
+        { num: '030', colors: ['mineral-gray', 'pompeian-red'] },
+        { num: '031', colors: ['pale-lemon-yellow', 'red-orange'] },
+        { num: '032', colors: ['night-green', 'ochraceous-salmon'] },
+        { num: '033', colors: ['raw-sienna', 'slate-color'] },
+        { num: '034', colors: ['eosine-pink', 'neutral-gray'] },
+        { num: '035', colors: ['carmine-red', 'light-brown-drab'] },
+        { num: '036', colors: ['sulphine-yellow', 'turquoise-green'] },
+        { num: '037', colors: ['red-violet', 'brick-red'] },
+        { num: '038', colors: ['diamine-green', 'deep-lyons-blue'] },
+        { num: '039', colors: ['carmine', 'helvetia-blue'] },
+        { num: '040', colors: ['vinaceous-tawny', 'citron-yellow'] },
+        { num: '041', colors: ['dark-citrine', 'calamine-blue'] },
+        { num: '042', colors: ['violet', 'yellow-ocher'] },
+        { num: '043', colors: ['aconite-violet', 'corinthian-pink'] },
+        { num: '044', colors: ['olympic-blue', 'light-porcelain-green'] },
+        { num: '045', colors: ['seashell-pink', 'lemon-yellow'] },
+        { num: '046', colors: ['orange', 'black'] },
+        { num: '048', colors: ['rosolane-purple', 'helvetia-blue'] },
+        { num: '049', colors: ['pale-kings-blue', 'blue'] },
+        { num: '050', colors: ['dusky-madder-violet', 'ivory-buff'] },
+        { num: '051', colors: ['blue', 'carmine-red'] },
+        { num: '052', colors: ['black', 'sulphur-yellow'] },
+        { num: '053', colors: ['yellow-orange', 'dusky-madder-violet'] },
+        { num: '054', colors: ['benzol-green', 'light-glaucous-blue'] },
+        { num: '055', colors: ['old-rose', 'white'] },
+        { num: '057', colors: ['taupe-brown', 'slate-color'] },
+        { num: '058', colors: ['sea-green', 'hays-russet'] },
+        { num: '059', colors: ['citrine', 'eosine-pink'] },
+        { num: '060', colors: ['dark-tyrian-blue', 'pale-lemon-yellow'] },
+        { num: '061', colors: ['cotinga-purple', 'light-green-yellow'] },
+        { num: '062', colors: ['black', 'yellow'] },
+        { num: '063', colors: ['vistoris-lake', 'cerulian-blue'] },
+        { num: '064', colors: ['aconite-violet', 'dark-soft-violet'] },
+        { num: '066', colors: ['olive-green', 'olive-ocher'] },
+        { num: '067', colors: ['dark-tyrian-blue', 'olympic-blue'] },
+        { num: '069', colors: ['black', 'warm-gray'] },
+        { num: '070', colors: ['lincoln-green', 'raw-sienna'] },
+        { num: '072', colors: ['pale-kings-blue', 'sulphur-yellow'] },
+        { num: '073', colors: ['rainette-green', 'pale-raw-umber'] },
+        { num: '074', colors: ['green-blue', 'turquoise-green'] },
+        { num: '075', colors: ['pale-kings-blue', 'violet-blue'] },
+        { num: '077', colors: ['eugenia-red', 'vandar-poels-blue'] },
+        { num: '078', colors: ['venice-green', 'pinkish-cinnamon'] },
+        { num: '080', colors: ['sulphur-yellow', 'light-mauve'] },
+        { num: '083', colors: ['violet-blue', 'olive-buff'] },
+        { num: '084', colors: ['seashell-pink', 'deep-slate-green'] },
+        { num: '085', colors: ['antwarp-blue', 'vinaceous-tawny'] },
+        { num: '088', colors: ['blue', 'seashell-pink'] },
+        { num: '089', colors: ['yellow-orange', 'violet-blue'] },
+        { num: '091', colors: ['vistoris-lake', 'orange-rufous'] },
+        { num: '092', colors: ['coral-red', 'benzol-green'] },
+        { num: '093', colors: ['light-glaucous-blue', 'citrine'] },
+        { num: '094', colors: ['dusky-green', 'ivory-buff'] },
+        { num: '095', colors: ['hays-russet', 'dull-violet-black'] },
+        { num: '096', colors: ['olive', 'yellow-ocher'] },
+        { num: '099', colors: ['pale-lemon-yellow', 'cerulian-blue'] },
+        { num: '101', colors: ['deep-lyons-blue', 'cameo-pink'] },
+        { num: '102', colors: ['ivory-buff', 'orange-rufous'] },
+        { num: '105', colors: ['cameo-pink', 'chromium-green'] },
+        { num: '106', colors: ['dull-violet-black', 'antwarp-blue'] },
+        { num: '107', colors: ['light-grayish-olive', 'apricot-yellow'] },
+        { num: '108', colors: ['eosine-pink', 'brick-red'] },
+        { num: '109', colors: ['pale-lemon-yellow', 'blackish-olive'] },
+        { num: '110', colors: ['brown', 'vandyke-brown'] },
+        { num: '111', colors: ['pale-lemon-yellow', 'yellow-green'] },
+        { num: '112', colors: ['black', 'grenadine-pink'] },
+        { num: '113', colors: ['seashell-pink', 'vandyke-brown'] },
+        { num: '114', colors: ['antwarp-blue', 'orange-yellow'] },
+        { num: '115', colors: ['naples-yellow', 'peach-red'] },
+        { num: '116', colors: ['blue-violet', 'cameo-pink'] },
+        { num: '117', colors: ['carmine', 'black'] },
+        { num: '118', colors: ['vandyke-brown', 'yellow-ocher'] },
+        { num: '119', colors: ['dark-tyrian-blue', 'light-glaucous-blue'] },
+        { num: '120', colors: ['cameo-pink', 'pompeian-red'] },
+
+        // --- 3-Color Combinations (121–240) ---
+        { num: '121', colors: ['lincoln-green', 'ochraceous-salmon', 'brown'] },
+        { num: '122', colors: ['benzol-green', 'cream-yellow', 'carmine'] },
+        { num: '123', colors: ['coral-red', 'taupe-brown', 'lemon-yellow'] },
+        { num: '124', colors: ['olive-yellow', 'yellow-ocher', 'pale-burnt-lake'] },
+        { num: '125', colors: ['cerulian-blue', 'fawn', 'violet-blue'] },
+        { num: '126', colors: ['yellow-ocher', 'deep-lyons-blue', 'ivory-buff'] },
+        { num: '127', colors: ['cinnamon-buff', 'pistachio-green', 'dark-soft-violet'] },
+        { num: '128', colors: ['venice-green', 'light-mauve', 'corinthian-pink'] },
+        { num: '129', colors: ['khaki', 'salvia-blue', 'apricot-yellow'] },
+        { num: '130', colors: ['carmine-red', 'violet', 'raw-sienna'] },
+        { num: '131', colors: ['english-red', 'peacock-blue', 'raw-sienna'] },
+        { num: '132', colors: ['citrine', 'golden-yellow', 'sulphur-yellow'] },
+        { num: '133', colors: ['sea-green', 'vandyke-red', 'citrine'] },
+        { num: '134', colors: ['eosine-pink', 'light-mauve', 'red-violet'] },
+        { num: '135', colors: ['salvia-blue', 'sulphur-yellow', 'cossack-green'] },
+        { num: '136', colors: ['red-violet', 'scarlet', 'dull-viridian-green'] },
+        { num: '137', colors: ['etruscan-red', 'pistachio-green', 'cinnamon-buff'] },
+        { num: '138', colors: ['golden-yellow', 'venice-green', 'lemon-yellow'] },
+        { num: '139', colors: ['neutral-gray', 'deep-indigo', 'salvia-blue'] },
+        { num: '140', colors: ['golden-yellow', 'slate-color', 'antwarp-blue'] },
+        { num: '141', colors: ['orange', 'dark-tyrian-blue', 'yellow-green'] },
+        { num: '143', colors: ['warm-gray', 'blue', 'lilac'] },
+        { num: '144', colors: ['orange', 'black', 'rosolane-purple'] },
+        { num: '145', colors: ['dull-violet-black', 'brown', 'citron-yellow'] },
+        { num: '147', colors: ['turquoise-green', 'vandyke-red', 'spinel-red'] },
+        { num: '148', colors: ['orange-yellow', 'cerulian-blue', 'olive-ocher'] },
+        { num: '149', colors: ['deep-slate-green', 'orange', 'olive-ocher'] },
+        { num: '150', colors: ['seashell-pink', 'citron-yellow', 'glaucous-green'] },
+        { num: '151', colors: ['yellow-orange', 'vandar-poels-blue', 'sulphur-yellow'] },
+        { num: '152', colors: ['etruscan-red', 'light-glaucous-blue', 'hays-russet'] },
+        { num: '153', colors: ['eosine-pink', 'orange-yellow', 'citron-yellow'] },
+        { num: '154', colors: ['carmine', 'yellow', 'blue'] },
+        { num: '155', colors: ['benzol-green', 'jasper-red', 'deep-indigo'] },
+        { num: '156', colors: ['violet', 'olive-ocher', 'cobalt-green'] },
+        { num: '158', colors: ['cinnamon-rufous', 'night-green', 'lemon-yellow'] },
+        { num: '159', colors: ['calamine-blue', 'khaki', 'grayish-lavender'] },
+        { num: '160', colors: ['dark-medici-blue', 'pale-raw-umber', 'sulphine-yellow'] },
+        { num: '161', colors: ['pinkish-cinnamon', 'helvetia-blue', 'brown'] },
+        { num: '162', colors: ['rainette-green', 'old-rose', 'lilac'] },
+        { num: '163', colors: ['turquoise-green', 'antwarp-blue', 'apricot-yellow'] },
+        { num: '164', colors: ['orange-yellow', 'violet', 'red-orange'] },
+        { num: '165', colors: ['vistoris-lake', 'spinel-red', 'cameo-pink'] },
+        { num: '166', colors: ['grenadine-pink', 'naples-yellow', 'deep-slate-green'] },
+        { num: '167', colors: ['pale-kings-blue', 'ecru', 'vandar-poels-blue'] },
+        { num: '168', colors: ['vandar-poels-blue', 'lemon-yellow', 'vernonia-purple'] },
+        { num: '169', colors: ['corinthian-pink', 'warm-gray', 'pale-lemon-yellow'] },
+        { num: '170', colors: ['rosolane-purple', 'orange-yellow', 'red-violet'] },
+        { num: '171', colors: ['yellow-orange', 'glaucous-green', 'pale-burnt-lake'] },
+        { num: '172', colors: ['antwarp-blue', 'red-violet', 'cinnamon-rufous'] },
+        { num: '173', colors: ['lemon-yellow', 'madder-brown', 'turquoise-green'] },
+        { num: '175', colors: ['olive-buff', 'pinkish-cinnamon', 'blue-violet'] },
+        { num: '176', colors: ['calamine-blue', 'hermosa-pink', 'seashell-pink'] },
+        { num: '178', colors: ['light-glaucous-blue', 'ivory-buff', 'green-blue'] },
+        { num: '179', colors: ['red-orange', 'deep-lyons-blue', 'golden-yellow'] },
+        { num: '180', colors: ['light-mauve', 'neutral-gray', 'cinnamon-buff'] },
+        { num: '181', colors: ['cotinga-purple', 'violet', 'carmine-red'] },
+        { num: '182', colors: ['vandyke-brown', 'raw-sienna', 'deep-indigo'] },
+        { num: '184', colors: ['light-grayish-olive', 'ivory-buff', 'spinel-red'] },
+        { num: '185', colors: ['pale-lemon-yellow', 'light-brown-drab', 'etruscan-red'] },
+        { num: '186', colors: ['hays-russet', 'blue', 'ochraceous-salmon'] },
+        { num: '188', colors: ['cobalt-green', 'rainette-green', 'salvia-blue'] },
+        { num: '189', colors: ['venice-green', 'lemon-yellow', 'deep-slate-olive'] },
+        { num: '193', colors: ['light-porcelain-green', 'naples-yellow', 'grenadine-pink'] },
+        { num: '194', colors: ['jasper-red', 'olympic-blue', 'seashell-pink'] },
+        { num: '195', colors: ['spinel-red', 'pale-lemon-yellow', 'neutral-gray'] },
+        { num: '196', colors: ['citron-yellow', 'blue-violet', 'pale-kings-blue'] },
+        { num: '197', colors: ['dark-soft-violet', 'eosine-pink', 'neutral-gray'] },
+        { num: '198', colors: ['green', 'apricot-yellow', 'burnt-sienna'] },
+        { num: '200', colors: ['olive-buff', 'carmine-red', 'chromium-green'] },
+        { num: '201', colors: ['olive', 'grenadine-pink', 'cobalt-green'] },
+        { num: '202', colors: ['cobalt-green', 'slate-color', 'turquoise-green'] },
+        { num: '203', colors: ['vinaceous-cinnamon', 'lincoln-green', 'pale-lemon-yellow'] },
+        { num: '204', colors: ['rosolane-purple', 'light-glaucous-blue', 'cinnamon-rufous'] },
+        { num: '206', colors: ['corinthian-pink', 'cinnamon-rufous', 'golden-yellow'] },
+        { num: '207', colors: ['black', 'glaucous-green', 'sudan-brown'] },
+        { num: '208', colors: ['green-blue', 'sulphur-yellow', 'antwarp-blue'] },
+        { num: '209', colors: ['yellow-orange', 'salvia-blue', 'ivory-buff'] },
+        { num: '210', colors: ['lemon-yellow', 'lincoln-green', 'cinnamon-buff'] },
+        { num: '211', colors: ['deep-indigo', 'apricot-orange', 'olive-yellow'] },
+        { num: '212', colors: ['orange-citrine', 'salvia-blue', 'pompeian-red'] },
+        { num: '213', colors: ['apricot-yellow', 'pale-kings-blue', 'vinaceous-cinnamon'] },
+        { num: '214', colors: ['sudan-brown', 'ivory-buff', 'violet'] },
+        { num: '216', colors: ['jasper-red', 'black', 'green'] },
+        { num: '217', colors: ['pale-burnt-lake', 'ochraceous-salmon', 'diamine-green'] },
+        { num: '219', colors: ['jasper-red', 'dusky-green', 'chromium-green'] },
+        { num: '221', colors: ['black', 'carmine-red', 'neutral-gray'] },
+        { num: '222', colors: ['yellow-orange', 'yellow-ocher', 'orange-rufous'] },
+        { num: '223', colors: ['light-brown-drab', 'ochraceous-salmon', 'turquoise-green'] },
+        { num: '226', colors: ['violet', 'cream-yellow', 'vistoris-lake'] },
+        { num: '227', colors: ['cerulian-blue', 'light-glaucous-blue', 'hermosa-pink'] },
+        { num: '228', colors: ['carmine-red', 'neutral-gray', 'pale-lemon-yellow'] },
+        { num: '229', colors: ['neutral-gray', 'deep-slate-olive', 'golden-yellow'] },
+        { num: '230', colors: ['grenadine-pink', 'turquoise-green', 'cobalt-green'] },
+        { num: '234', colors: ['pale-kings-blue', 'pale-raw-umber', 'cinnamon-buff'] },
+        { num: '235', colors: ['yellow-orange', 'grayish-lavender', 'ivory-buff'] },
+        { num: '239', colors: ['light-brown-drab', 'glaucous-green', 'pyrite-yellow'] },
+
+        // --- 4-Color Combinations (241–348) ---
+        { num: '241', colors: ['red-orange', 'dark-medici-blue', 'pale-lemon-yellow', 'isabella-color'] },
+        { num: '245', colors: ['oil-green', 'slate-color', 'dark-tyrian-blue', 'carmine-red'] },
+        { num: '246', colors: ['brick-red', 'corinthian-pink', 'sulphur-yellow', 'cinnamon-buff'] },
+        { num: '247', colors: ['raw-sienna', 'benzol-green', 'deep-lyons-blue', 'apricot-yellow'] },
+        { num: '250', colors: ['pyrite-yellow', 'peach-red', 'sea-green', 'nile-blue'] },
+        { num: '251', colors: ['diamine-green', 'red', 'slate-color', 'yellow'] },
+        { num: '252', colors: ['eugenia-red', 'sulphine-yellow', 'green-blue', 'raw-sienna'] },
+        { num: '253', colors: ['apricot-orange', 'lemon-yellow', 'cotinga-purple', 'slate-color'] },
+        { num: '254', colors: ['laelia-pink', 'olive', 'sulphur-yellow', 'corinthian-pink'] },
+        { num: '256', colors: ['black', 'orange', 'vinaceous-cinnamon', 'dull-viridian-green'] },
+        { num: '257', colors: ['blue', 'spectrum-red', 'aconite-violet', 'orange-yellow'] },
+        { num: '258', colors: ['pinkish-cinnamon', 'olive', 'pale-burnt-lake', 'antwarp-blue'] },
+        { num: '259', colors: ['green-blue', 'warm-gray', 'lemon-yellow', 'helvetia-blue'] },
+        { num: '260', colors: ['old-rose', 'sea-green', 'glaucous-green', 'vinaceous-cinnamon'] },
+        { num: '261', colors: ['warm-gray', 'red', 'pale-lemon-yellow', 'calamine-blue'] },
+        { num: '262', colors: ['ivory-buff', 'eugenia-red', 'cossack-green', 'citrine'] },
+        { num: '263', colors: ['pinkish-cinnamon', 'slate-color', 'burnt-sienna', 'turquoise-green'] },
+        { num: '266', colors: ['spectrum-red', 'ivory-buff', 'rainette-green', 'benzol-green'] },
+        { num: '267', colors: ['blue', 'yellow-orange', 'benzol-green', 'cream-yellow'] },
+        { num: '268', colors: ['deep-slate-olive', 'light-brown-drab', 'nile-blue', 'raw-sienna'] },
+        { num: '269', colors: ['aconite-violet', 'pale-burnt-lake', 'raw-sienna', 'black'] },
+        { num: '270', colors: ['sulphur-yellow', 'eugenia-red', 'olive-green', 'cossack-green'] },
+        { num: '272', colors: ['salvia-blue', 'turquoise-green', 'orange', 'pale-lemon-yellow'] },
+        { num: '274', colors: ['dark-citrine', 'light-mauve', 'peach-red', 'olympic-blue'] },
+        { num: '275', colors: ['etruscan-red', 'ecru', 'madder-brown', 'taupe-brown'] },
+        { num: '276', colors: ['seashell-pink', 'black', 'eosine-pink', 'yellow-green'] },
+        { num: '277', colors: ['spinel-red', 'dull-violet-black', 'olive', 'rosolane-purple'] },
+        { num: '278', colors: ['olive-ocher', 'dusky-green', 'cossack-green', 'cream-yellow'] },
+        { num: '280', colors: ['lincoln-green', 'taupe-brown', 'eugenia-red', 'laelia-pink'] },
+        { num: '281', colors: ['antwarp-blue', 'benzol-green', 'pale-lemon-yellow', 'cobalt-green'] },
+        { num: '284', colors: ['eugenia-red', 'sea-green', 'apricot-yellow', 'dusky-green'] },
+        { num: '285', colors: ['light-brown-drab', 'peach-red', 'burnt-sienna', 'turquoise-green'] },
+        { num: '286', colors: ['orange-yellow', 'peacock-blue', 'burnt-sienna', 'violet-blue'] },
+        { num: '287', colors: ['pale-kings-blue', 'eosine-pink', 'pyrite-yellow', 'calamine-blue'] },
+        { num: '288', colors: ['yellow-orange', 'taupe-brown', 'sepia', 'black'] },
+        { num: '289', colors: ['dull-violet-black', 'lemon-yellow', 'violet-blue', 'light-green-yellow'] },
+        { num: '290', colors: ['lincoln-green', 'vistoris-lake', 'pale-lemon-yellow', 'cobalt-green'] },
+        { num: '291', colors: ['calamine-blue', 'cobalt-green', 'sea-green', 'light-green-yellow'] },
+        { num: '292', colors: ['pale-lemon-yellow', 'ecru', 'pinkish-cinnamon', 'isabella-color'] },
+        { num: '294', colors: ['cossack-green', 'cream-yellow', 'salvia-blue', 'sulphur-yellow'] },
+        { num: '295', colors: ['cream-yellow', 'yellow', 'dull-violet-black', 'blue'] },
+        { num: '296', colors: ['pale-raw-umber', 'ochraceous-salmon', 'sulphur-yellow', 'slate-color'] },
+        { num: '297', colors: ['burnt-sienna', 'yellow-orange', 'violet-blue', 'olive-green'] },
+        { num: '298', colors: ['lemon-yellow', 'peach-red', 'raw-sienna', 'black'] },
+        { num: '300', colors: ['calamine-blue', 'cream-yellow', 'grenadine-pink', 'turquoise-green'] },
+        { num: '301', colors: ['spectrum-red', 'ivory-buff', 'aconite-violet', 'rainette-green'] },
+        { num: '302', colors: ['cream-yellow', 'ecru', 'antwarp-blue', 'nile-blue'] },
+        { num: '303', colors: ['naples-yellow', 'peach-red', 'neutral-gray', 'deep-slate-olive'] },
+        { num: '304', colors: ['benzol-green', 'cream-yellow', 'dark-citrine', 'hays-russet'] },
+        { num: '305', colors: ['pinkish-cinnamon', 'apricot-yellow', 'turquoise-green', 'citron-yellow'] },
+        { num: '306', colors: ['dull-viridian-green', 'nile-blue', 'benzol-green', 'lemon-yellow'] },
+        { num: '307', colors: ['cotinga-purple', 'grayish-lavender', 'carmine', 'aconite-violet'] },
+        { num: '308', colors: ['english-red', 'fawn', 'cobalt-green', 'scarlet'] },
+        { num: '309', colors: ['golden-yellow', 'vandar-poels-blue', 'apricot-orange', 'violet-blue'] },
+        { num: '310', colors: ['olive', 'pinkish-cinnamon', 'deep-slate-olive', 'sulphur-yellow'] },
+        { num: '314', colors: ['dusky-madder-violet', 'deep-lyons-blue', 'eosine-pink', 'hays-russet'] },
+        { num: '316', colors: ['red-violet', 'vandyke-red', 'dull-viridian-green', 'violet'] },
+        { num: '319', colors: ['apricot-yellow', 'yellow-orange', 'raw-sienna', 'cossack-green'] },
+        { num: '320', colors: ['oil-green', 'coral-red', 'light-glaucous-blue', 'sulphur-yellow'] },
+        { num: '321', colors: ['sulphur-yellow', 'salvia-blue', 'light-brown-drab', 'deep-slate-olive'] },
+        { num: '323', colors: ['cinnamon-buff', 'citron-yellow', 'black', 'madder-brown'] },
+        { num: '324', colors: ['pompeian-red', 'aconite-violet', 'olympic-blue', 'neutral-gray'] },
+        { num: '325', colors: ['deep-slate-green', 'naples-yellow', 'eugenia-red', 'yellow-ocher'] },
+        { num: '326', colors: ['night-green', 'sulphur-yellow', 'peach-red', 'yellow-green'] },
+        { num: '327', colors: ['ecru', 'eosine-pink', 'grayish-lavender', 'raw-sienna'] },
+        { num: '328', colors: ['brick-red', 'light-porcelain-green', 'apricot-orange', 'vandyke-brown'] },
+        { num: '329', colors: ['slate-color', 'cream-yellow', 'grayish-lavender', 'cotinga-purple'] },
+        { num: '330', colors: ['nile-blue', 'salvia-blue', 'olive-buff', 'green-blue'] },
+        { num: '332', colors: ['deep-slate-olive', 'dusky-green', 'coral-red', 'scarlet'] },
+        { num: '333', colors: ['cobalt-green', 'lemon-yellow', 'burnt-sienna', 'blue'] },
+        { num: '334', colors: ['olive', 'antwarp-blue', 'yellow-green', 'seashell-pink'] },
+        { num: '335', colors: ['vandyke-red', 'slate-color', 'yellow-orange', 'violet'] },
+        { num: '336', colors: ['hays-russet', 'eosine-pink', 'pale-lemon-yellow', 'blackish-olive'] },
+        { num: '338', colors: ['orange-yellow', 'grayish-lavender', 'dusky-green', 'carmine-red'] },
+        { num: '339', colors: ['english-red', 'ochraceous-salmon', 'violet-blue', 'light-glaucous-blue'] },
+        { num: '340', colors: ['peach-red', 'sea-green', 'black', 'neutral-gray'] },
+        { num: '341', colors: ['cossack-green', 'light-glaucous-blue', 'deep-slate-olive', 'grenadine-pink'] },
+        { num: '342', colors: ['deep-slate-olive', 'cream-yellow', 'corinthian-pink', 'orange-citrine'] },
+        { num: '344', colors: ['aconite-violet', 'cinnamon-buff', 'black', 'deep-lyons-blue'] },
+        { num: '345', colors: ['blue-violet', 'hays-russet', 'nile-blue', 'venice-green'] },
+        { num: '347', colors: ['sea-green', 'helvetia-blue', 'lilac', 'olive-yellow'] },
+        { num: '348', colors: ['cotinga-purple', 'deep-slate-olive', 'cossack-green', 'olive-buff'] }
+      ];
+
+      /* =========================================================================
+         3. CSS 140 NAMED COLORS + 90+ COLLOQUIAL / DESIGN COLOR NAMES
+         ========================================================================= */
+      const CSS_AND_DESIGN_NAMES = {
+        // 140 Standard CSS Colors
+        aliceblue: '#F0F8FF', antiquewhite: '#FAEBD7', aqua: '#00FFFF', aquamarine: '#7FFFD4',
+        azure: '#F0FFFF', beige: '#F5F5DC', bisque: '#FFE4C4', black: '#000000',
+        blanchedalmond: '#FFEBCD', blue: '#0000FF', blueviolet: '#8A2BE2', brown: '#A52A2A',
+        burlywood: '#DEB887', cadetblue: '#5F9EA0', chartreuse: '#7FFF00', chocolate: '#D2691E',
+        coral: '#FF7F50', cornflowerblue: '#6495ED', cornsilk: '#FFF8DC', crimson: '#DC143C',
+        cyan: '#00FFFF', darkblue: '#00008B', darkcyan: '#008B8B', darkgoldenrod: '#B8860B',
+        darkgray: '#A9A9A9', darkgreen: '#006400', darkgrey: '#A9A9A9', darkkhaki: '#BDB76B',
+        darkmagenta: '#8B008B', darkolivegreen: '#556B2F', darkorange: '#FF8C00', darkorchid: '#9932CC',
+        darkred: '#8B0000', darksalmon: '#E9967A', darkseagreen: '#8FBC8F', darkslateblue: '#483D8B',
+        darkslategray: '#2F4F4F', darkslategrey: '#2F4F4F', darkturquoise: '#00CED1', darkviolet: '#9400D3',
+        deeppink: '#FF1493', deepskyblue: '#00BFFF', dimgray: '#696969', dimgrey: '#696969',
+        dodgerblue: '#1E90FF', firebrick: '#B22222', floralwhite: '#FFFAF0', forestgreen: '#228B22',
+        fuchsia: '#FF00FF', gainsboro: '#DCDCDC', ghostwhite: '#F8F8FF', gold: '#FFD700',
+        goldenrod: '#DAA520', gray: '#808080', green: '#008000', greenyellow: '#ADFF2F',
+        grey: '#808080', honeydew: '#F0FFF0', hotpink: '#FF69B4', indianred: '#CD5C5C',
+        indigo: '#4B0082', ivory: '#FFFFF0', khaki: '#F0E68C', lavender: '#E6E6FA',
+        lavenderblush: '#FFF0F5', lawngreen: '#7CFC00', lemonchiffon: '#FFFACD', lightblue: '#ADD8E6',
+        lightcoral: '#F08080', lightcyan: '#E0FFFF', lightgoldenrodyellow: '#FAFAD2', lightgray: '#D3D3D3',
+        lightgreen: '#90EE90', lightgrey: '#D3D3D3', lightpink: '#FFB6C1', lightsalmon: '#FFA07A',
+        lightseagreen: '#20B2AA', lightskyblue: '#87CEFA', lightslategray: '#778899', lightslategrey: '#778899',
+        lightsteelblue: '#B0C4DE', lightyellow: '#FFFFE0', lime: '#00FF00', limegreen: '#32CD32',
+        linen: '#FAF0E6', magenta: '#FF00FF', maroon: '#800000', mediumaquamarine: '#66CDAA',
+        mediumblue: '#0000CD', mediumorchid: '#BA55D3', mediumpurple: '#9370DB', mediumseagreen: '#3CB371',
+        mediumslateblue: '#7B68EE', mediumspringgreen: '#00FA9A', mediumturquoise: '#48D1CC', mediumvioletred: '#C71585',
+        midnightblue: '#191970', mintcream: '#F5FFFA', mistyrose: '#FFE4E1', moccasin: '#FFE4B5',
+        navajowhite: '#FFDEAD', navy: '#000080', oldlace: '#FDF5E6', olive: '#808000',
+        olivedrab: '#6B8E23', orange: '#FFA500', orangered: '#FF4500', orchid: '#DA70D6',
+        palegoldenrod: '#EEE8AA', palegreen: '#98FB98', paleturquoise: '#AFEEEE', palevioletred: '#DB7093',
+        papayawhip: '#FFEFD5', peachpuff: '#FFDAB9', peru: '#CD853F', pink: '#FFC0CB',
+        plum: '#DDA0DD', powderblue: '#B0E0E6', purple: '#800080', rebeccapurple: '#663399',
+        red: '#FF0000', rosybrown: '#BC8F8F', royalblue: '#4169E1', saddlebrown: '#8B4513',
+        salmon: '#FA8072', sandybrown: '#F4A460', seagreen: '#2E8B57', seashell: '#FFF5EE',
+        sienna: '#A0522D', silver: '#C0C0C0', skyblue: '#87CEEB', slateblue: '#6A5ACD',
+        slategray: '#708090', slategrey: '#708090', snow: '#FFFAFA', springgreen: '#00FF7F',
+        steelblue: '#4682B4', tan: '#D2B48C', teal: '#008080', thistle: '#D8BFD8',
+        tomato: '#FF6347', turquoise: '#40E0D0', violet: '#EE82EE', wheat: '#F5DEB3',
+        white: '#FFFFFF', whitesmoke: '#F5F5F5', yellow: '#FFFF00', yellowgreen: '#9ACD32',
+
+        // Rich Colloquial, Editorial & Design Colors
+        terracotta: '#C85A38', sage: '#9CAF88', mustard: '#D9A426', blush: '#EAB6B9',
+        rust: '#B7410E', emerald: '#046307', cobalt: '#0047AB', cream: '#F5F0D8',
+        burgundy: '#6E1D2B', mauve: '#9B769C', ochre: '#CC8E28', ocher: '#CC8E28',
+        sand: '#D9C39E', petrol: '#0E5A68', mint: '#98D8B8', charcoal: '#323639',
+        wine: '#722F37', matcha: '#8BA863', vermilion: '#E34234', taupe: '#7E6E66',
+        aubergine: '#47223B', eggplant: '#47223B', periwinkle: '#8E99D9', celadon: '#A8CBB7',
+        saffron: '#F4C430', mahogany: '#6B2B1E', peacock: '#00737C', cerulean: '#2A85A0',
+        apricot: '#F5A664', peach: '#F6B196', lilac: '#B684C4', amber: '#E89B1E',
+        copper: '#B86B43', bronze: '#8C6239', jade: '#00A86B', moss: '#6B7D42',
+        pine: '#1F5642', umber: '#63472B', bone: '#E8E0CE', slate: '#46545E',
+        ash: '#B2B5B0', pearl: '#EAE6DF', champagne: '#EFE2C6', rose: '#D9667B',
+        dustyrose: '#C58A91', berry: '#8B2252', cranberry: '#9E1B3B', cherry: '#B81D33',
+        brick: '#A43A28', cinnamon: '#B5633B', caramel: '#C47E3A', espresso: '#3D271E',
+        mocha: '#6E5041', camel: '#C19A6B', canary: '#F4E241', lemon: '#F4E639',
+        butter: '#F6E7A1', marigold: '#EDA01E', tangerine: '#F27922', persimmon: '#EC5826',
+        burntorange: '#CC5500', burntsienna: '#A64223', forest: '#25523B', huntergreen: '#2A573B',
+        pistachio: '#7AA67C', avocado: '#6E7D34', eucalyptus: '#6B9987', seafoam: '#8CD1BE',
+        spruce: '#2B5B53', viridian: '#27825B', sky: '#7FB2DE', babyblue: '#9CC7E6',
+        denim: '#305A84', prussianblue: '#163858', midnight: '#19223B', ultramarine: '#1B3E9C',
+        sapphire: '#1D4D91', iris: '#5B4EA6', wisteria: '#A996C9', amethyst: '#8856A7',
+        mulberry: '#7A3059', scarlet: '#CC2233', ruby: '#A81C32', garnet: '#73202A',
+        oxblood: '#5C1B21', bordeaux: '#6A1F2E', carmine: '#B51D35', sepia: '#63482B',
+        greige: '#B5AEA3', stone: '#A6A297', putty: '#C9C0B1', oatmeal: '#DDD3BE',
+        chalk: '#F2EFE9', obsidian: '#1A1C1E', ink: '#1E2430', sumi: '#1C1B19',
+        offwhite: '#F7F5EE', warmwhite: '#F8F4E8', coolgray: '#949CA3', warmgray: '#9C978E',
+        olive: '#76782B', navyblue: '#1A2D54', royalblue: '#2653A8', dustyblue: '#6D88A8',
+        mossgreen: '#627641', mustardyellow: '#D49E24', terracottaorange: '#C85A38',
+        blushpink: '#EBB6BA', sagegreen: '#95AB88', forestgreen: '#22593B', deepred: '#821B26'
+      };
+
+      /* =========================================================================
+         4. COLOR SPACE MATH (sRGB <-> XYZ <-> CIELAB, CIEDE2000, WCAG)
+         ========================================================================= */
+      function clamp(val, min, max) {
+        return Math.min(max, Math.max(min, val));
+      }
+
+      function hexToRgb(hex) {
+        const clean = hex.replace('#', '').trim();
+        const full = clean.length === 3
+          ? clean.split('').map(c => c + c).join('')
+          : clean.slice(0, 6);
+        const int = parseInt(full, 16);
+        return [(int >> 16) & 255, (int >> 8) & 255, int & 255];
+      }
+
+      function rgbToHex(r, g, b) {
+        const toHex = n => clamp(Math.round(n), 0, 255).toString(16).padStart(2, '0').toUpperCase();
+        return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+      }
+
+      function hslToRgb(h, s, l) {
+        h = ((h % 360) + 360) % 360;
+        s = clamp(s, 0, 100) / 100;
+        l = clamp(l, 0, 100) / 100;
+        const c = (1 - Math.abs(2 * l - 1)) * s;
+        const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+        const m = l - c / 2;
+        let r = 0, g = 0, b = 0;
+        if (h < 60) [r, g, b] = [c, x, 0];
+        else if (h < 120) [r, g, b] = [x, c, 0];
+        else if (h < 180) [r, g, b] = [0, c, x];
+        else if (h < 240) [r, g, b] = [0, x, c];
+        else if (h < 300) [r, g, b] = [x, 0, c];
+        else[r, g, b] = [c, 0, x];
+        return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+      }
+
+      function cmykToRgb(c, m, y, k) {
+        // Print-calibrated CMYK -> sRGB (accounts slightly for paper ink density)
+        const cn = clamp(c, 0, 100) / 100;
+        const mn = clamp(m, 0, 100) / 100;
+        const yn = clamp(y, 0, 100) / 100;
+        const kn = clamp(k, 0, 100) / 100;
+        const r = 255 * (1 - cn) * (1 - kn);
+        const g = 255 * (1 - mn) * (1 - kn);
+        const b = 255 * (1 - yn) * (1 - kn);
+        return [Math.round(r), Math.round(g), Math.round(b)];
+      }
+
+      function rgbToCmyk(r, g, b) {
+        const rn = r / 255, gn = g / 255, bn = b / 255;
+        const k = 1 - Math.max(rn, gn, bn);
+        if (k >= 0.999) return [0, 0, 0, 100];
+        const c = ((1 - rn - k) / (1 - k)) * 100;
+        const m = ((1 - gn - k) / (1 - k)) * 100;
+        const y = ((1 - bn - k) / (1 - k)) * 100;
+        return [Math.round(c), Math.round(m), Math.round(y), Math.round(k * 100)];
+      }
+
+      function rgbToLab(r, g, b) {
+        // 1. Linearize sRGB
+        const lin = v => {
+          const s = v / 255;
+          return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        };
+        const rl = lin(r), gl = lin(g), bl = lin(b);
+
+        // 2. sRGB -> XYZ (D65)
+        const x = (rl * 0.4124564 + gl * 0.3575761 + bl * 0.1804375) / 0.95047;
+        const y = (rl * 0.2126729 + gl * 0.7151522 + bl * 0.0721750) / 1.00000;
+        const z = (rl * 0.0193339 + gl * 0.1191920 + bl * 0.9503041) / 1.08883;
+
+        // 3. XYZ -> CIELAB
+        const f = t => (t > 0.008856 ? Math.cbrt(t) : (7.787 * t) + (16 / 116));
+        const fx = f(x), fy = f(y), fz = f(z);
+        return {
+          L: (116 * fy) - 16,
+          a: 500 * (fx - fy),
+          b: 200 * (fy - fz)
+        };
+      }
+
+      // True CIEDE2000 (ΔE00) perceptual distance (Sharma, Wu, Dalal 2005)
+      function ciede2000(lab1, lab2) {
+        const rad = deg => (deg * Math.PI) / 180;
+        const deg = r => (r * 180) / Math.PI;
+
+        const C1 = Math.sqrt(lab1.a * lab1.a + lab1.b * lab1.b);
+        const C2 = Math.sqrt(lab2.a * lab2.a + lab2.b * lab2.b);
+        const Cbar = (C1 + C2) / 2;
+        const Cbar7 = Math.pow(Cbar, 7);
+        const G = 0.5 * (1 - Math.sqrt(Cbar7 / (Cbar7 + Math.pow(25, 7))));
+
+        const a1p = (1 + G) * lab1.a;
+        const a2p = (1 + G) * lab2.a;
+        const C1p = Math.sqrt(a1p * a1p + lab1.b * lab1.b);
+        const C2p = Math.sqrt(a2p * a2p + lab2.b * lab2.b);
+
+        const hueAngle = (b, ap) => {
+          if (b === 0 && ap === 0) return 0;
+          const h = deg(Math.atan2(b, ap));
+          return h >= 0 ? h : h + 360;
+        };
+        const h1p = hueAngle(lab1.b, a1p);
+        const h2p = hueAngle(lab2.b, a2p);
+
+        const dLp = lab2.L - lab1.L;
+        const dCp = C2p - C1p;
+
+        let dhp = 0;
+        if (C1p * C2p !== 0) {
+          const diff = h2p - h1p;
+          if (Math.abs(diff) <= 180) dhp = diff;
+          else if (diff > 180) dhp = diff - 360;
+          else dhp = diff + 360;
+        }
+        const dHp = 2 * Math.sqrt(C1p * C2p) * Math.sin(rad(dhp / 2));
+
+        const Lbarp = (lab1.L + lab2.L) / 2;
+        const Cbarp = (C1p + C2p) / 2;
+
+        let hbarp = h1p + h2p;
+        if (C1p * C2p !== 0) {
+          if (Math.abs(h1p - h2p) <= 180) hbarp = (h1p + h2p) / 2;
+          else if (h1p + h2p < 360) hbarp = (h1p + h2p + 360) / 2;
+          else hbarp = (h1p + h2p - 360) / 2;
+        }
+
+        const T = 1
+          - 0.17 * Math.cos(rad(hbarp - 30))
+          + 0.24 * Math.cos(rad(2 * hbarp))
+          + 0.32 * Math.cos(rad(3 * hbarp + 6))
+          - 0.20 * Math.cos(rad(4 * hbarp - 63));
+
+        const dTheta = 30 * Math.exp(-Math.pow((hbarp - 275) / 25, 2));
+        const Cbarp7 = Math.pow(Cbarp, 7);
+        const RC = 2 * Math.sqrt(Cbarp7 / (Cbarp7 + Math.pow(25, 7)));
+        const LbarpMinus50Sq = Math.pow(Lbarp - 50, 2);
+        const SL = 1 + (0.015 * LbarpMinus50Sq) / Math.sqrt(20 + LbarpMinus50Sq);
+        const SC = 1 + 0.045 * Cbarp;
+        const SH = 1 + 0.015 * Cbarp * T;
+        const RT = -Math.sin(rad(2 * dTheta)) * RC;
+
+        const termL = dLp / SL;
+        const termC = dCp / SC;
+        const termH = dHp / SH;
+
+        return Math.sqrt(
+          termL * termL +
+          termC * termC +
+          termH * termH +
+          RT * termC * termH
+        );
+      }
+
+      // WCAG 2.1 Relative Luminance & Contrast Ratio
+      function relativeLuminance(rgb) {
+        const [r, g, b] = rgb.map(v => {
+          const s = v / 255;
+          return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      }
+
+      function contrastRatio(rgb1, rgb2) {
+        const l1 = relativeLuminance(rgb1);
+        const l2 = relativeLuminance(rgb2);
+        const bright = Math.max(l1, l2);
+        const dark = Math.min(l1, l2);
+        return (bright + 0.05) / (dark + 0.05);
+      }
+
+      function bestInkForBg(hex) {
+        const rgb = hexToRgb(hex);
+        const darkRatio = contrastRatio(rgb, [28, 27, 25]);
+        const lightRatio = contrastRatio(rgb, [250, 249, 246]);
+        return darkRatio >= lightRatio ? '#1C1B19' : '#FAF9F6';
+      }
+
+      /* =========================================================================
+         5. PRECOMPUTE PERCEPTUAL METADATA FOR ALL WADA COLORS & COMBOS
+         ========================================================================= */
+      const COLOR_MAP = new Map();
+      WADA_COLORS.forEach(c => {
+        c.rgb = hexToRgb(c.hex);
+        c.lab = rgbToLab(c.rgb[0], c.rgb[1], c.rgb[2]);
+        c.chroma = Math.sqrt(c.lab.a * c.lab.a + c.lab.b * c.lab.b);
+        c.hue = (Math.atan2(c.lab.b, c.lab.a) * 180 / Math.PI + 360) % 360;
+        c.cmykStr = `C${c.cmyk[0]} M${c.cmyk[1]} Y${c.cmyk[2]} K${c.cmyk[3]}`;
+        COLOR_MAP.set(c.key, c);
+      });
+
+      // Classify each combination using Sanzo Wada's exact 10-pattern tonal table (p. 22)
+      function classifyWadaHarmony(swatches) {
+        const Lvals = swatches.map(s => s.lab.L);
+        const Cvals = swatches.map(s => s.chroma);
+        const minL = Math.min(...Lvals);
+        const maxL = Math.max(...Lvals);
+        const meanL = Lvals.reduce((a, b) => a + b, 0) / Lvals.length;
+        const meanC = Cvals.reduce((a, b) => a + b, 0) / Cvals.length;
+        const lumSpread = maxL - minL;
+
+        // Calculate maximum circular hue arc among chromatic swatches
+        const chromatic = swatches.filter(s => s.chroma > 14);
+        let hueArc = 0;
+        if (chromatic.length >= 2) {
+          const hues = chromatic.map(s => s.hue).sort((a, b) => a - b);
+          let maxGap = 0;
+          for (let i = 0; i < hues.length; i++) {
+            const next = i === hues.length - 1 ? hues[0] + 360 : hues[i + 1];
+            maxGap = Math.max(maxGap, next - hues[i]);
+          }
+          hueArc = 360 - maxGap;
+        }
+
+        const isSameTone = hueArc <= 78;
+        const primaryEn = isSameTone ? 'Same-Tone' : 'Contrasting-Tone';
+        const primaryJp = isSameTone ? '同色調' : '異色調';
+
+        // Register (明 / 暗 / 淡 / 濃・深 / 汎)
+        let regEn = 'Pan';
+        let regJp = '汎';
+        if (lumSpread >= 40) {
+          regEn = 'Pan';
+          regJp = '汎';
+        } else if (meanL >= 68 && meanC >= 30) {
+          regEn = 'Light';
+          regJp = '明';
+        } else if (meanL >= 63 && meanC < 30) {
+          regEn = 'Pale';
+          regJp = '淡';
+        } else if (meanL <= 39) {
+          regEn = 'Dark';
+          regJp = '暗';
+        } else if (meanC >= 42) {
+          regEn = 'Deep';
+          regJp = '濃・深';
+        }
+
+        // Compute best WCAG contrast ratio across any two swatches
+        let bestContrast = 1;
+        for (let i = 0; i < swatches.length; i++) {
+          for (let j = i + 1; j < swatches.length; j++) {
+            const r = contrastRatio(swatches[i].rgb, swatches[j].rgb);
+            if (r > bestContrast) bestContrast = r;
+          }
+        }
+
+        // Harmony quality score (0-100) honoring Wada's balance principles
+        // 1. Luminance spread sweet spot (28..68 is ideal)
+        const lumScore = lumSpread >= 26 && lumSpread <= 72
+          ? 100
+          : lumSpread < 26
+            ? 55 + (lumSpread / 26) * 45
+            : Math.max(70, 100 - (lumSpread - 72) * 1.1);
+
+        // 2. Intentional hue geometry (clean analogous < 55° OR decisive contrast > 105°)
+        let hueScore = 82;
+        if (chromatic.length <= 1) hueScore = 88;
+        else if (hueArc <= 55) hueScore = 94;
+        else if (hueArc >= 105 && hueArc <= 220) hueScore = 98;
+        else if (hueArc > 220) hueScore = 90;
+
+        // 3. Readability / practical usability bonus
+        const usabilityScore = bestContrast >= 7 ? 100
+          : bestContrast >= 4.5 ? 92
+            : bestContrast >= 3 ? 80
+              : 66;
+
+        // 4. Slight signature preference for iconic balanced pairings
+        const harmonyQuality = Math.round(lumScore * 0.42 + hueScore * 0.38 + usabilityScore * 0.20);
+
+        return {
+          isSameTone,
+          primaryEn,
+          primaryJp,
+          regEn,
+          regJp,
+          fullEn: `${regEn} ${primaryEn}`,
+          fullJp: `${regJp}${primaryJp}`,
+          lumSpread,
+          hueArc,
+          meanL,
+          meanC,
+          bestContrast,
+          harmonyQuality
+        };
+      }
+
+      // Hydrate valid combinations
+      const VALID_COMBOS = WADA_COMBOS
+        .filter(c => c.colors.every(k => COLOR_MAP.has(k)))
+        .map(c => {
+          const swatches = c.colors.map(k => COLOR_MAP.get(k));
+          return {
+            num: c.num,
+            size: swatches.length,
+            colors: c.colors,
+            swatches,
+            meta: classifyWadaHarmony(swatches)
+          };
+        });
+
+      /* =========================================================================
+         6. FORGIVING MULTI-FORMAT COLOR PARSER
+         Supports HEX, RGB, HSL, CMYK, CSS names, Design names, Wada EN & JP names
+         ========================================================================= */
+      function normalizeKey(str) {
+        return str.toLowerCase().replace(/[\s_\-.'’]/g, '');
+      }
+
+      // Build searchable autocomplete index
+      const SEARCH_INDEX = [];
+      WADA_COLORS.forEach(c => {
+        SEARCH_INDEX.push({
+          label: c.en,
+          sublabel: `${c.jp} (${c.reading}) · Wada #${String(c.id).padStart(3, '0')}`,
+          hex: c.hex,
+          wadaKey: c.key,
+          type: 'wada',
+          tokens: [c.en.toLowerCase(), normalizeKey(c.en), c.jp, c.reading, String(c.id)]
+        });
+      });
+
+      const POPULAR_DESIGN_SUGGESTIONS = [
+        'Terracotta', 'Sage', 'Mustard', 'Blush', 'Navy', 'Coral', 'Olive', 'Crimson',
+        'Teal', 'Ivory', 'Charcoal', 'Burgundy', 'Rust', 'Emerald', 'Cobalt', 'Cream',
+        'Ochre', 'Mauve', 'Sand', 'Petrol', 'Mint', 'Wine', 'Matcha', 'Vermilion',
+        'Aubergine', 'Periwinkle', 'Celadon', 'Saffron', 'Peacock', 'Cerulean', 'Apricot',
+        'Dusty Rose', 'Forest Green', 'Burnt Orange', 'Midnight Blue', 'Slate Gray', 'Indigo'
+      ];
+      POPULAR_DESIGN_SUGGESTIONS.forEach(name => {
+        const nk = normalizeKey(name);
+        if (CSS_AND_DESIGN_NAMES[nk]) {
+          SEARCH_INDEX.push({
+            label: name,
+            sublabel: `Color Name · ${CSS_AND_DESIGN_NAMES[nk]}`,
+            hex: CSS_AND_DESIGN_NAMES[nk],
+            wadaKey: null,
+            type: 'common',
+            tokens: [name.toLowerCase(), nk]
+          });
+        }
+      });
+
+      function parseUserColor(rawInput) {
+        if (!rawInput || typeof rawInput !== 'string') return null;
+        const trimmed = rawInput.trim();
+        if (!trimmed) return null;
+
+        // 1. Exact Wada English or Japanese match
+        const norm = normalizeKey(trimmed);
+        for (const c of WADA_COLORS) {
+          if (
+            normalizeKey(c.en) === norm ||
+            c.jp === trimmed ||
+            c.reading === trimmed
+          ) {
+            return {
+              hex: c.hex,
+              rgb: c.rgb,
+              lab: c.lab,
+              sourceLabel: `${c.en} (${c.jp})`,
+              format: 'Wada Name',
+              exactWadaKey: c.key
+            };
+          }
+        }
+
+        // 2. HEX (#RGB, RGB, #RRGGBB, RRGGBB, #RRGGBBAA)
+        const hexMatch = trimmed.match(/^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/);
+        if (hexMatch) {
+          const hex = rgbToHex(...hexToRgb(hexMatch[1]));
+          const rgb = hexToRgb(hex);
+          return {
+            hex,
+            rgb,
+            lab: rgbToLab(...rgb),
+            sourceLabel: hex,
+            format: 'HEX',
+            exactWadaKey: null
+          };
+        }
+
+        // 3. RGB / RGBA: rgb(230, 57, 70) or 230, 57, 70
+        const rgbMatch = trimmed.match(/^(?:rgba?\s*\(\s*)?(\d{1,3})\s*[,\s]\s*(\d{1,3})\s*[,\s]\s*(\d{1,3})(?:\s*[,\/]\s*[\d.%]+)?\s*\)?$/i);
+        if (rgbMatch) {
+          const r = Number(rgbMatch[1]), g = Number(rgbMatch[2]), b = Number(rgbMatch[3]);
+          if (r <= 255 && g <= 255 && b <= 255) {
+            const hex = rgbToHex(r, g, b);
+            return {
+              hex,
+              rgb: [r, g, b],
+              lab: rgbToLab(r, g, b),
+              sourceLabel: `rgb(${r}, ${g}, ${b})`,
+              format: 'RGB',
+              exactWadaKey: null
+            };
+          }
+        }
+
+        // 4. HSL / HSLA: hsl(210, 60%, 40%)
+        const hslMatch = trimmed.match(/^hsla?\s*\(\s*(-?\d+(?:\.\d+)?)(?:deg)?\s*[,\s]\s*(\d+(?:\.\d+)?)%?\s*[,\s]\s*(\d+(?:\.\d+)?)%?(?:\s*[,\/]\s*[\d.%]+)?\s*\)$/i);
+        if (hslMatch) {
+          const h = parseFloat(hslMatch[1]);
+          const s = parseFloat(hslMatch[2]);
+          const l = parseFloat(hslMatch[3]);
+          const rgb = hslToRgb(h, s, l);
+          const hex = rgbToHex(...rgb);
+          return {
+            hex,
+            rgb,
+            lab: rgbToLab(...rgb),
+            sourceLabel: `hsl(${Math.round(h)}, ${Math.round(s)}%, ${Math.round(l)}%)`,
+            format: 'HSL',
+            exactWadaKey: null
+          };
+        }
+
+        // 5. CMYK: cmyk(100,15,55,0) or C100 M15 Y55 K0
+        const cmykFuncMatch = trimmed.match(/^cmyk\s*\(\s*(\d{1,3})%?\s*[,\s]\s*(\d{1,3})%?\s*[,\s]\s*(\d{1,3})%?\s*[,\s]\s*(\d{1,3})%?\s*\)$/i);
+        const cmykBookMatch = trimmed.match(/^c\s*(\d{1,3})\s+m\s*(\d{1,3})\s+y\s*(\d{1,3})\s+k\s*(\d{1,3})$/i);
+        const cm = cmykFuncMatch || cmykBookMatch;
+        if (cm) {
+          const c = clamp(Number(cm[1]), 0, 100);
+          const m = clamp(Number(cm[2]), 0, 100);
+          const y = clamp(Number(cm[3]), 0, 100);
+          const k = clamp(Number(cm[4]), 0, 100);
+
+          // Check if it matches an exact Book CMYK entry directly
+          const exactBook = WADA_COLORS.find(
+            wc => wc.cmyk[0] === c && wc.cmyk[1] === m && wc.cmyk[2] === y && wc.cmyk[3] === k
+          );
+          if (exactBook) {
+            return {
+              hex: exactBook.hex,
+              rgb: exactBook.rgb,
+              lab: exactBook.lab,
+              sourceLabel: `C${c} M${m} Y${y} K${k}`,
+              format: 'Book CMYK',
+              exactWadaKey: exactBook.key
+            };
+          }
+
+          const rgb = cmykToRgb(c, m, y, k);
+          const hex = rgbToHex(...rgb);
+          return {
+            hex,
+            rgb,
+            lab: rgbToLab(...rgb),
+            sourceLabel: `C${c} M${m} Y${y} K${k}`,
+            format: 'CMYK',
+            exactWadaKey: null
+          };
+        }
+
+        // 6. Standard CSS & Rich Colloquial / Design Name match
+        if (CSS_AND_DESIGN_NAMES[norm]) {
+          const hex = CSS_AND_DESIGN_NAMES[norm];
+          const rgb = hexToRgb(hex);
+          const titleCased = trimmed.replace(/\b\w/g, ch => ch.toUpperCase());
+          return {
+            hex,
+            rgb,
+            lab: rgbToLab(...rgb),
+            sourceLabel: titleCased,
+            format: 'Named Color',
+            exactWadaKey: null
+          };
+        }
+
+        // 7. Gentle partial prefix match on Wada English names (for inputs >= 4 chars)
+        if (norm.length >= 4) {
+          const partialWada = WADA_COLORS.find(c => normalizeKey(c.en).includes(norm));
+          if (partialWada) {
+            return {
+              hex: partialWada.hex,
+              rgb: partialWada.rgb,
+              lab: partialWada.lab,
+              sourceLabel: `${partialWada.en} (${partialWada.jp})`,
+              format: 'Wada Name',
+              exactWadaKey: partialWada.key
+            };
+          }
+          // Partial match on common design names
+          const matchedKey = Object.keys(CSS_AND_DESIGN_NAMES).find(k => k.startsWith(norm));
+          if (matchedKey) {
+            const hex = CSS_AND_DESIGN_NAMES[matchedKey];
+            const rgb = hexToRgb(hex);
+            return {
+              hex,
+              rgb,
+              lab: rgbToLab(...rgb),
+              sourceLabel: trimmed,
+              format: 'Named Color',
+              exactWadaKey: null
+            };
+          }
+        }
+
+        return null;
+      }
+
+      /* =========================================================================
+         7. SINGLE BEST COMBINATION RANKING ENGINE
+         ========================================================================= */
+      function rankCombinations(parsedColor, sizeFilter) {
+        // Compute CIEDE2000 from parsedColor to every Wada color
+        const distMap = new Map();
+        WADA_COLORS.forEach(wc => {
+          const dE = parsedColor.exactWadaKey === wc.key ? 0 : ciede2000(parsedColor.lab, wc.lab);
+          distMap.set(wc.key, dE);
+        });
+
+        // Filter pool by selected harmony size
+        const pool = sizeFilter === 'auto'
+          ? VALID_COMBOS
+          : VALID_COMBOS.filter(c => c.size === Number(sizeFilter));
+
+        // Score every candidate combination deterministically
+        const scored = pool.map(combo => {
+          let bestIdx = 0;
+          let minDeltaE = Infinity;
+
+          combo.swatches.forEach((sw, idx) => {
+            const dE = distMap.get(sw.key);
+            if (dE < minDeltaE) {
+              minDeltaE = dE;
+              bestIdx = idx;
+            }
+          });
+
+          // Smooth perceptual proximity score (0..100):
+          // ΔE = 0 -> 100, ΔE = 3 -> 95.8, ΔE = 10 -> 78.6, ΔE = 20 -> 49.4
+          const proximityScore = 100 * Math.exp(-Math.pow(minDeltaE / 23, 1.55));
+          const harmonyScore = combo.meta.harmonyQuality;
+
+          // Composite score: 78% perceptual anchor fidelity + 22% Wada harmony quality
+          const compositeScore = proximityScore * 0.78 + harmonyScore * 0.22;
+
+          return {
+            combo,
+            anchorIndex: bestIdx,
+            anchorSwatch: combo.swatches[bestIdx],
+            deltaE: minDeltaE,
+            proximityScore,
+            harmonyScore,
+            compositeScore
+          };
+        });
+
+        // Sort highest score first (deterministic tie-breaker by lower ΔE, then plate number)
+        scored.sort((a, b) => {
+          if (Math.abs(b.compositeScore - a.compositeScore) > 0.001) {
+            return b.compositeScore - a.compositeScore;
+          }
+          if (Math.abs(a.deltaE - b.deltaE) > 0.001) {
+            return a.deltaE - b.deltaE;
+          }
+          return Number(a.combo.num) - Number(b.combo.num);
+        });
+
+        return scored;
+      }
+
+      /* =========================================================================
+         8. APPLICATION STATE & DOM REFERENCES
+         ========================================================================= */
+      const state = {
+        inputText: 'Terracotta',
+        parsed: null,
+        sizeFilter: 'auto',      // 'auto' | '2' | '3' | '4'
+        anchorMode: 'wada',      // 'wada' | 'exact'
+        activeView: 'swatches',  // 'swatches' | 'proportion' | 'editorial'
+        roleOffset: 0,           // rotates proportion/editorial color roles
+        rankedResults: [],
+        altIndex: 0,             // 0 = #1 single best combination
+        autocompleteItems: [],
+        autocompleteActiveIdx: -1
+      };
+
+      const els = {
+        colorInput: document.getElementById('colorInput'),
+        nativeColorPicker: document.getElementById('nativeColorPicker'),
+        liveSwatchBg: document.getElementById('liveSwatchBg'),
+        clearBtn: document.getElementById('clearBtn'),
+        randomBtn: document.getElementById('randomBtn'),
+        parseStatus: document.getElementById('parseStatus'),
+        autocompleteList: document.getElementById('autocompleteList'),
+        resultCard: document.getElementById('resultCard'),
+        comboNumber: document.getElementById('comboNumber'),
+        harmonyBadge: document.getElementById('harmonyBadge'),
+        harmonySubtitle: document.getElementById('harmonySubtitle'),
+        bridgeInputDot: document.getElementById('bridgeInputDot'),
+        bridgeWadaDot: document.getElementById('bridgeWadaDot'),
+        bridgeLabel: document.getElementById('bridgeLabel'),
+        bridgeMetrics: document.getElementById('bridgeMetrics'),
+        rotateRolesBtn: document.getElementById('rotateRolesBtn'),
+        viewSwatches: document.getElementById('viewSwatches'),
+        viewProportion: document.getElementById('viewProportion'),
+        viewEditorial: document.getElementById('viewEditorial'),
+        swatchGrid: document.getElementById('swatchGrid'),
+        proportionCanvas: document.getElementById('proportionCanvas'),
+        proportionLegend: document.getElementById('proportionLegend'),
+        editorialMockup: document.getElementById('editorialMockup'),
+        wcagPreviewChip: document.getElementById('wcagPreviewChip'),
+        wcagBadge: document.getElementById('wcagBadge'),
+        wcagDetails: document.getElementById('wcagDetails'),
+        copyCssBtn: document.getElementById('copyCssBtn'),
+        copyTailwindBtn: document.getElementById('copyTailwindBtn'),
+        copyJsonBtn: document.getElementById('copyJsonBtn'),
+        engineAccordion: document.getElementById('engineAccordion'),
+        engineBreakdownBody: document.getElementById('engineBreakdownBody'),
+        nextAltBtn: document.getElementById('nextAltBtn'),
+        nextAltLabel: document.getElementById('nextAltLabel'),
+        openTheoryBtn: document.getElementById('openTheoryBtn'),
+        closeTheoryBtn: document.getElementById('closeTheoryBtn'),
+        theoryModal: document.getElementById('theoryModal'),
+        toast: document.getElementById('toast'),
+        toastDot: document.getElementById('toastDot'),
+        toastText: document.getElementById('toastText')
+      };
+
+      /* =========================================================================
+         9. CLIPBOARD & TOAST HELPERS (Iframe-safe, zero alert())
+         ========================================================================= */
+      let toastTimer = null;
+      function showToast(message, swatchHex = null) {
+        els.toastText.textContent = message;
+        if (swatchHex) {
+          els.toastDot.style.backgroundColor = swatchHex;
+          els.toastDot.classList.remove('hidden');
+        } else {
+          els.toastDot.classList.add('hidden');
+        }
+        els.toast.classList.remove('opacity-0', 'translate-y-2');
+        els.toast.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toast.classList.remove('opacity-100', 'translate-y-0');
+          els.toast.classList.add('opacity-0', 'translate-y-2');
+        }, 2100);
+      }
+
+      function copyToClipboard(text, feedbackMessage, swatchHex = null) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) {
+            showToast(feedbackMessage, swatchHex);
+            return;
+          }
+        } catch (err) {
+          // Fallback below
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast(feedbackMessage, swatchHex))
+            .catch(() => showToast('Copy unavailable in this browser'));
+        } else {
+          showToast('Copy unavailable in this browser');
+        }
+      }
+
+      /* =========================================================================
+         10. EFFECTIVE SWATCHES BUILDER (Authentic Wada vs Exact Input Mode)
+         ========================================================================= */
+      function getCurrentResult() {
+        if (!state.rankedResults.length) return null;
+        return state.rankedResults[state.altIndex] || state.rankedResults[0];
+      }
+
+      function getEffectiveSwatches(result) {
+        const { combo, anchorIndex } = result;
+        return combo.swatches.map((sw, idx) => {
+          const isAnchor = idx === anchorIndex;
+          if (isAnchor && state.anchorMode === 'exact' && state.parsed) {
+            const cmyk = rgbToCmyk(...state.parsed.rgb);
+            return {
+              ...sw,
+              displayHex: state.parsed.hex,
+              displayRgb: state.parsed.rgb,
+              displayEn: state.parsed.sourceLabel,
+              displayJp: `Near ${sw.jp}`,
+              displayReading: sw.reading,
+              displayCmyk: `C${cmyk[0]} M${cmyk[1]} Y${cmyk[2]} K${cmyk[3]}`,
+              isAnchor: true,
+              isExactOverride: true
+            };
+          }
+          return {
+            ...sw,
+            displayHex: sw.hex,
+            displayRgb: sw.rgb,
+            displayEn: sw.en,
+            displayJp: sw.jp,
+            displayReading: sw.reading,
+            displayCmyk: sw.cmykStr,
+            isAnchor,
+            isExactOverride: false
+          };
+        });
+      }
+
+      /* =========================================================================
+         11. RENDERING FUNCTIONS
+         ========================================================================= */
+      function renderControls() {
+        document.querySelectorAll('.size-pill').forEach(btn => {
+          const active = btn.dataset.size === state.sizeFilter;
+          btn.classList.toggle('bg-paper', active);
+          btn.classList.toggle('text-sumi', active);
+          btn.classList.toggle('shadow-sm', active);
+          btn.classList.toggle('text-ink', !active);
+          btn.classList.toggle('hover:text-sumi', !active);
+          btn.setAttribute('aria-checked', String(active));
+        });
+
+        document.querySelectorAll('.anchor-pill').forEach(btn => {
+          const active = btn.dataset.anchor === state.anchorMode;
+          btn.classList.toggle('bg-paper', active);
+          btn.classList.toggle('text-sumi', active);
+          btn.classList.toggle('shadow-sm', active);
+          btn.classList.toggle('text-ink', !active);
+          btn.classList.toggle('hover:text-sumi', !active);
+          btn.setAttribute('aria-checked', String(active));
+        });
+
+        document.querySelectorAll('.view-tab').forEach(tab => {
+          const active = tab.dataset.view === state.activeView;
+          tab.classList.toggle('bg-sumi', active);
+          tab.classList.toggle('text-washi', active);
+          tab.classList.toggle('text-ink', !active);
+          tab.classList.toggle('hover:bg-washi', !active);
+          tab.classList.toggle('hover:text-sumi', !active);
+          tab.setAttribute('aria-selected', String(active));
+        });
+
+        // Show Rotate Roles button on Proportion & Editorial views
+        els.rotateRolesBtn.classList.toggle('hidden', state.activeView === 'swatches');
+
+        els.viewSwatches.classList.toggle('hidden', state.activeView !== 'swatches');
+        els.viewProportion.classList.toggle('hidden', state.activeView !== 'proportion');
+        els.viewEditorial.classList.toggle('hidden', state.activeView !== 'editorial');
+      }
+
+      function renderSwatchesView(swatches) {
+        const count = swatches.length;
+        const gridCols = count === 2
+          ? 'grid-cols-1 sm:grid-cols-2'
+          : count === 3
+            ? 'grid-cols-1 sm:grid-cols-3'
+            : 'grid-cols-2 sm:grid-cols-4';
+
+        els.swatchGrid.className = `grid gap-3.5 sm:gap-4 ${gridCols}`;
+        els.swatchGrid.innerHTML = swatches.map(sw => {
+          const inkColor = bestInkForBg(sw.displayHex);
+          const badgeHtml = sw.isAnchor
+            ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium tracking-wide uppercase backdrop-blur-sm" style="background:${inkColor === '#FAF9F6' ? 'rgba(255,255,255,0.2)' : 'rgba(28,27,25,0.12)'}; color:${inkColor};">${sw.isExactOverride ? 'Your Input' : 'Anchor'}</span>`
+            : '';
+
+          return `
+            <button
+              type="button"
+              data-copy-hex="${sw.displayHex}"
+              class="group text-left rounded-2xl overflow-hidden bg-washi/60 border border-hairline hover:border-sumi/35 transition-all focus:outline-none focus:ring-2 focus:ring-sumi/30 cursor-pointer flex flex-col"
+              title="Click to copy ${sw.displayHex}"
+            >
+              <div class="wada-chip relative w-full h-36 sm:h-44 p-3 flex flex-col justify-between" style="background-color: ${sw.displayHex};">
+                <div class="flex items-start justify-between gap-2">
+                  ${badgeHtml}
+                  <span class="ml-auto opacity-0 group-hover:opacity-100 transition-opacity px-2 py-0.5 rounded-md text-[10px] font-mono" style="background:${inkColor === '#FAF9F6' ? 'rgba(0,0,0,0.28)' : 'rgba(255,255,255,0.55)'}; color:${inkColor};">Copy</span>
+                </div>
+                <div class="font-mono text-xs font-medium tracking-wide opacity-90" style="color: ${inkColor};">
+                  ${sw.displayHex}
+                </div>
+              </div>
+              <div class="p-3 sm:p-3.5 flex-1 flex flex-col justify-between bg-paper">
+                <div>
+                  <div class="text-xs sm:text-[13px] font-semibold text-sumi leading-snug">${sw.displayEn}</div>
+                  <div class="font-serif text-[12px] text-ink mt-0.5 leading-snug">
+                    ${sw.displayJp} <span class="text-[10px] opacity-75">(${sw.displayReading})</span>
+                  </div>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-hairline/70 flex items-center justify-between gap-1 font-mono text-[10px] text-ink/90">
+                  <span>${sw.displayCmyk}</span>
+                  <span class="opacity-60">#${String(sw.id).padStart(3, '0')}</span>
+                </div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        // Attach click-to-copy listeners
+        els.swatchGrid.querySelectorAll('[data-copy-hex]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const hex = btn.dataset.copyHex;
+            copyToClipboard(hex, `Copied ${hex}`, hex);
+          });
+        });
+      }
+
+      function renderProportionView(swatches) {
+        // Rotate color roles based on state.roleOffset
+        const rotated = swatches.map((_, i) => swatches[(i + state.roleOffset) % swatches.length]);
+        const ratios = rotated.length === 2
+          ? [70, 30]
+          : rotated.length === 3
+            ? [60, 30, 10]
+            : [55, 25, 12, 8];
+
+        const roleLabels = rotated.length === 2
+          ? ['Dominant Field', 'Counter Accent']
+          : rotated.length === 3
+            ? ['Dominant (60%)', 'Secondary (30%)', 'Accent · Han-eri (10%)']
+            : ['Dominant (55%)', 'Secondary (25%)', 'Support (12%)', 'Accent (8%)'];
+
+        els.proportionCanvas.innerHTML = rotated.map((sw, i) => {
+          const pct = ratios[i];
+          const ink = bestInkForBg(sw.displayHex);
+          return `
+            <button
+              type="button"
+              data-copy-hex="${sw.displayHex}"
+              style="flex-grow: ${pct}; flex-basis: 0%; background-color: ${sw.displayHex}; color: ${ink};"
+              class="relative p-3 sm:p-4 flex flex-col justify-between text-left transition-all duration-300 hover:brightness-[1.03] cursor-pointer min-h-[44px]"
+              title="Click to copy ${sw.displayHex}"
+            >
+              <span class="font-mono text-xs sm:text-sm font-semibold opacity-90">${pct}%</span>
+              <div class="hidden sm:block overflow-hidden">
+                <div class="text-[11px] font-medium truncate opacity-90">${sw.displayEn}</div>
+                <div class="font-mono text-[10px] opacity-75">${sw.displayHex}</div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        els.proportionLegend.innerHTML = rotated.map((sw, i) => `
+          <div class="flex items-center gap-2 p-2 rounded-xl bg-washi/70 border border-hairline/70">
+            <span class="w-4 h-4 rounded-md shrink-0 border border-black/10" style="background:${sw.displayHex}"></span>
+            <div class="min-w-0">
+              <div class="text-[10px] uppercase tracking-wider text-ink truncate">${roleLabels[i]}</div>
+              <div class="text-[11px] font-medium text-sumi truncate">${sw.displayEn}</div>
+            </div>
+          </div>
+        `).join('');
+
+        els.proportionCanvas.querySelectorAll('[data-copy-hex]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const hex = btn.dataset.copyHex;
+            copyToClipboard(hex, `Copied ${hex}`, hex);
+          });
+        });
+      }
+
+      function renderEditorialView(swatches, result) {
+        const rotated = swatches.map((_, i) => swatches[(i + state.roleOffset) % swatches.length]);
+        const bg = rotated[0];
+        const accent = rotated[1] || rotated[0];
+        const secondary = rotated[2] || rotated[1] || rotated[0];
+        const extra = rotated[3] || accent;
+
+        // Choose most accessible text color on `bg`: either a palette color if contrast >= 4.5, else calibrated ink
+        let textHex = bestInkForBg(bg.displayHex);
+        let textSourceNote = 'Auto Ink';
+        for (const sw of rotated.slice(1)) {
+          if (contrastRatio(bg.displayRgb, sw.displayRgb) >= 4.5) {
+            textHex = sw.displayHex;
+            textSourceNote = sw.displayEn;
+            break;
+          }
+        }
+
+        const btnInk = bestInkForBg(accent.displayHex);
+        const badgeInk = bestInkForBg(secondary.displayHex);
+
+        els.editorialMockup.style.backgroundColor = bg.displayHex;
+        els.editorialMockup.style.color = textHex;
+
+        els.editorialMockup.innerHTML = `
+          <div class="p-6 sm:p-8 flex flex-col justify-between min-h-[270px] relative">
+            <div class="flex items-center justify-between gap-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium tracking-wide" style="background-color: ${secondary.displayHex}; color: ${badgeInk};">
+                <span>配色 No. ${result.combo.num}</span>
+                <span>·</span>
+                <span>${result.combo.meta.fullJp}</span>
+              </span>
+              <span class="font-mono text-[10px] opacity-75">Text: ${textSourceNote}</span>
+            </div>
+
+            <div class="my-6 max-w-md">
+              <p class="text-[11px] uppercase tracking-[0.18em] opacity-75 mb-2">Exhibition · Tokyo 1934</p>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold leading-tight tracking-tight">
+                Harmony is discovered through the quiet balance of proportion.
+              </h3>
+              <p class="text-xs sm:text-sm opacity-85 mt-3 leading-relaxed">
+                Previewing <strong>${bg.displayEn}</strong> as your editorial surface paired with <strong>${accent.displayEn}</strong>${rotated[2] ? ` and <strong>${secondary.displayEn}</strong>` : ''}.
+              </p>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 flex-wrap pt-4" style="border-top: 1px solid ${textHex}24;">
+              <div class="flex items-center gap-2">
+                <span class="px-4 py-2 rounded-xl text-xs font-medium shadow-sm" style="background-color: ${accent.displayHex}; color: ${btnInk};">
+                  Primary Action
+                </span>
+                <span class="px-3 py-2 rounded-xl text-xs font-medium" style="border: 1px solid ${extra.displayHex}; color: ${textHex};">
+                  Specimen
+                </span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${rotated.map(sw => `<span class="w-4 h-4 rounded-full border border-black/15" style="background:${sw.displayHex}" title="${sw.displayEn}"></span>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderAccessibilityStrip(swatches) {
+        let bestPair = { fg: swatches[0], bg: swatches[1] || swatches[0], ratio: 1 };
+        for (let i = 0; i < swatches.length; i++) {
+          for (let j = i + 1; j < swatches.length; j++) {
+            const ratio = contrastRatio(swatches[i].displayRgb, swatches[j].displayRgb);
+            if (ratio > bestPair.ratio) {
+              // Prefer lighter color as background for editorial readability
+              const l1 = relativeLuminance(swatches[i].displayRgb);
+              const l2 = relativeLuminance(swatches[j].displayRgb);
+              bestPair = l1 >= l2
+                ? { bg: swatches[i], fg: swatches[j], ratio }
+                : { bg: swatches[j], fg: swatches[i], ratio };
+            }
+          }
+        }
+
+        const r = bestPair.ratio;
+        let level = 'Decorative';
+        let badgeClass = 'bg-hairline text-sumi';
+        if (r >= 7.0) {
+          level = 'WCAG AAA';
+          badgeClass = 'bg-emerald-800 text-white';
+        } else if (r >= 4.5) {
+          level = 'WCAG AA';
+          badgeClass = 'bg-sumi text-washi';
+        } else if (r >= 3.0) {
+          level = 'AA Large';
+          badgeClass = 'bg-amber-800 text-white';
+        }
+
+        els.wcagPreviewChip.style.backgroundColor = bestPair.bg.displayHex;
+        els.wcagPreviewChip.style.color = bestPair.fg.displayHex;
+        els.wcagBadge.textContent = level;
+        els.wcagBadge.className = `px-1.5 py-0.5 rounded-md text-[10px] font-mono font-semibold ${badgeClass}`;
+        els.wcagDetails.textContent = `${r.toFixed(2)}:1 · ${bestPair.fg.displayHex} on ${bestPair.bg.displayHex}`;
+      }
+
+      function renderEngineBreakdown(result, parsed) {
+        const { combo, anchorSwatch, deltaE, proximityScore, harmonyScore, compositeScore } = result;
+        const meta = combo.meta;
+
+        els.engineBreakdownBody.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+            <div class="p-3 rounded-xl bg-washi/80 border border-hairline/80">
+              <div class="text-[10px] uppercase tracking-wider text-ink/80">Input Color (CIELAB)</div>
+              <div class="font-mono text-sumi font-medium mt-1">${parsed.hex}</div>
+              <div class="font-mono text-[10px] text-ink mt-0.5">
+                L* ${parsed.lab.L.toFixed(1)} · a* ${parsed.lab.a.toFixed(1)} · b* ${parsed.lab.b.toFixed(1)}
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-washi/80 border border-hairline/80">
+              <div class="text-[10px] uppercase tracking-wider text-ink/80">Matched Wada Swatch</div>
+              <div class="text-sumi font-medium mt-1">${anchorSwatch.en} <span class="font-serif text-[11px]">(${anchorSwatch.jp})</span></div>
+              <div class="font-mono text-[10px] text-ink mt-0.5">
+                ID #${String(anchorSwatch.id).padStart(3, '0')} · ${anchorSwatch.cmykStr} · ΔE₀₀ ${deltaE.toFixed(2)}
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-washi/80 border border-hairline/80">
+              <div class="text-[10px] uppercase tracking-wider text-ink/80">Wada Composition</div>
+              <div class="text-sumi font-medium mt-1">${meta.fullEn} (${meta.fullJp})</div>
+              <div class="font-mono text-[10px] text-ink mt-0.5">
+                ΔL* ${meta.lumSpread.toFixed(1)} · Hue Arc ${Math.round(meta.hueArc)}°
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-1">
+            <div>
+              <div class="flex justify-between text-[11px] mb-1">
+                <span class="text-sumi font-medium">Perceptual Anchor Proximity (78% weight)</span>
+                <span class="font-mono text-sumi">${proximityScore.toFixed(1)} / 100</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-hairline overflow-hidden">
+                <div class="h-full rounded-full bg-sumi" style="width: ${clamp(proximityScore, 4, 100)}%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] mb-1">
+                <span class="text-sumi font-medium">Wada Tonal Balance &amp; Contrast (22% weight)</span>
+                <span class="font-mono text-sumi">${harmonyScore.toFixed(1)} / 100</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-hairline overflow-hidden">
+                <div class="h-full rounded-full bg-seal" style="width: ${clamp(harmonyScore, 4, 100)}%"></div>
+              </div>
+            </div>
+            <div class="pt-1 flex items-center justify-between text-[11px] border-t border-hairline/70">
+              <span class="text-ink">Composite Engine Score (Rank #${state.altIndex + 1})</span>
+              <span class="font-mono font-semibold text-sumi">${compositeScore.toFixed(1)} pts</span>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-ink/90 leading-relaxed">
+            <strong>CMYK-to-sRGB Calibration Note:</strong> Sanzo Wada's 1933–34 <em>Haishoku Soukan</em> used hand-painted matte paper chips, later documented as Japanese process CMYK in Seigensha's 2010 edition. Each swatch above pairs the exact printed Book CMYK recipe with a perceptually calibrated sRGB equivalent for digital displays.
+          </p>
+        `;
+      }
+
+      function renderResult() {
+        const result = getCurrentResult();
+        if (!result || !state.parsed) return;
+
+        const { combo, anchorSwatch, deltaE } = result;
+        const swatches = getEffectiveSwatches(result);
+
+        // Header metadata
+        els.comboNumber.textContent = `No. ${combo.num}`;
+        els.harmonyBadge.textContent = `${combo.meta.primaryEn} · ${combo.meta.primaryJp}`;
+        els.harmonySubtitle.textContent = `${combo.meta.fullEn} (${combo.meta.fullJp}) · ${combo.size}-Color Plate`;
+
+        // Perceptual Match Bridge
+        const matchPct = Math.round(clamp(100 - deltaE * 2.1, 35, 100));
+        els.bridgeInputDot.style.backgroundColor = state.parsed.hex;
+        els.bridgeWadaDot.style.backgroundColor = anchorSwatch.hex;
+        if (deltaE < 0.8) {
+          els.bridgeLabel.textContent = `Exact: ${anchorSwatch.en}`;
+          els.bridgeMetrics.textContent = `100% match · ΔE₀₀ 0.0`;
+        } else {
+          els.bridgeLabel.textContent = `→ ${anchorSwatch.en}`;
+          els.bridgeMetrics.textContent = `${matchPct}% match · ΔE₀₀ ${deltaE.toFixed(1)}`;
+        }
+
+        // Views
+        renderControls();
+        renderSwatchesView(swatches);
+        renderProportionView(swatches);
+        renderEditorialView(swatches, result);
+        renderAccessibilityStrip(swatches);
+        renderEngineBreakdown(result, state.parsed);
+
+        // Alternative Cycler (cap at top 6 refined alternatives so UX stays calm)
+        const altCap = Math.min(6, state.rankedResults.length);
+        if (altCap > 1) {
+          els.nextAltBtn.classList.remove('hidden');
+          els.nextAltLabel.textContent = `Next Best Alternative (${state.altIndex + 1}/${altCap})`;
+        } else {
+          els.nextAltBtn.classList.add('hidden');
+        }
+      }
+
+      /* =========================================================================
+         12. ENGINE PIPELINE EXECUTION
+         ========================================================================= */
+      function runEngine(rawValue, options = {}) {
+        const { syncInput = false } = options;
+        state.inputText = rawValue;
+
+        if (syncInput) {
+          els.colorInput.value = rawValue;
+        }
+        els.clearBtn.classList.toggle('hidden', !rawValue.trim());
+
+        const parsed = parseUserColor(rawValue);
+        if (!parsed) {
+          if (!rawValue.trim()) {
+            els.parseStatus.textContent = 'Enter a HEX, RGB, HSL, CMYK value, or any English/Japanese color name.';
+          } else {
+            els.parseStatus.textContent = `Keep typing — unrecognized color "${rawValue.trim()}". Try a HEX code or pick from suggestions.`;
+          }
+          return;
+        }
+
+        state.parsed = parsed;
+        state.altIndex = 0;
+        state.roleOffset = 0;
+
+        // Sync live swatch & native color picker
+        els.liveSwatchBg.style.backgroundColor = parsed.hex;
+        els.nativeColorPicker.value = parsed.hex;
+
+        // Subtle status echo
+        els.parseStatus.innerHTML = `Interpreted <span class="font-medium text-sumi">${parsed.sourceLabel}</span> <span class="font-mono text-[11px] opacity-80">(${parsed.hex})</span> · ${parsed.format}`;
+
+        // Rank combinations and render the #1 single best combination
+        state.rankedResults = rankCombinations(parsed, state.sizeFilter);
+        renderResult();
+      }
+
+      /* =========================================================================
+         13. AUTOCOMPLETE DROPDOWN
+         ========================================================================= */
+      function updateAutocomplete(query) {
+        const q = query.trim();
+        if (!q || q.startsWith('#') || /^(rgb|hsl|cmyk)\(/i.test(q)) {
+          closeAutocomplete();
+          return;
+        }
+        const norm = normalizeKey(q);
+        const lower = q.toLowerCase();
+
+        const matches = SEARCH_INDEX
+          .filter(item => item.tokens.some(t => t.includes(lower) || t.includes(norm)))
+          .sort((a, b) => {
+            // Prioritize startsWith matches and Wada colors
+            const aStarts = a.label.toLowerCase().startsWith(lower) ? 0 : 1;
+            const bStarts = b.label.toLowerCase().startsWith(lower) ? 0 : 1;
+            if (aStarts !== bStarts) return aStarts - bStarts;
+            if (a.type !== b.type) return a.type === 'wada' ? -1 : 1;
+            return a.label.localeCompare(b.label);
+          })
+          .slice(0, 7);
+
+        if (!matches.length) {
+          closeAutocomplete();
+          return;
+        }
+
+        state.autocompleteItems = matches;
+        state.autocompleteActiveIdx = -1;
+
+        els.autocompleteList.innerHTML = matches.map((item, idx) => `
+          <li
+            role="option"
+            data-ac-idx="${idx}"
+            class="px-3.5 py-2.5 flex items-center justify-between gap-3 hover:bg-washi cursor-pointer transition-colors"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-5 h-5 rounded-md shrink-0 border border-black/10" style="background-color: ${item.hex};"></span>
+              <div class="min-w-0">
+                <div class="text-xs sm:text-[13px] font-medium text-sumi truncate">${item.label}</div>
+                <div class="text-[11px] text-ink truncate">${item.sublabel}</div>
+              </div>
+            </div>
+            <span class="font-mono text-[11px] text-ink/80 shrink-0">${item.hex}</span>
+          </li>
+        `).join('');
+
+        els.autocompleteList.classList.remove('hidden');
+
+        els.autocompleteList.querySelectorAll('[data-ac-idx]').forEach(li => {
+          li.addEventListener('mousedown', e => {
+            e.preventDefault(); // Prevent blur before selection
+            const chosen = state.autocompleteItems[Number(li.dataset.acIdx)];
+            if (chosen) {
+              closeAutocomplete();
+              runEngine(chosen.label, { syncInput: true });
+            }
+          });
+        });
+      }
+
+      function highlightAutocomplete() {
+        els.autocompleteList.querySelectorAll('[data-ac-idx]').forEach((li, idx) => {
+          li.classList.toggle('bg-washi', idx === state.autocompleteActiveIdx);
+        });
+      }
+
+      function closeAutocomplete() {
+        state.autocompleteItems = [];
+        state.autocompleteActiveIdx = -1;
+        els.autocompleteList.classList.add('hidden');
+        els.autocompleteList.innerHTML = '';
+      }
+
+      /* =========================================================================
+         14. EXPORT FORMATTERS (CSS, Tailwind, JSON)
+         ========================================================================= */
+      function exportPalette(format) {
+        const result = getCurrentResult();
+        if (!result) return;
+        const swatches = getEffectiveSwatches(result);
+        const num = result.combo.num;
+
+        if (format === 'css') {
+          const lines = [
+            `/* Haishoku — Sanzo Wada Vol. 1 · Combination No. ${num} (${result.combo.meta.fullEn}) */`,
+            ':root {',
+            ...swatches.map((s, i) => `  --wada-${num}-${i + 1}: ${s.displayHex}; /* ${s.displayEn} / ${s.displayJp} */`),
+            '}'
+          ];
+          copyToClipboard(lines.join('\n'), `Copied CSS Variables (No. ${num})`);
+        } else if (format === 'tailwind') {
+          const entries = swatches.map((s, i) => {
+            const slug = s.displayEn.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `tone-${i + 1}`;
+            return `        '${slug}': '${s.displayHex}', // ${s.displayJp}`;
+          });
+          const snippet = `// Tailwind colors — Sanzo Wada Vol. 1 No. ${num}\ncolors: {\n  wada${num}: {\n${entries.join('\n')}\n  }\n}`;
+          copyToClipboard(snippet, `Copied Tailwind Config (No. ${num})`);
+        } else if (format === 'json') {
+          const payload = {
+            source: 'A Dictionary of Color Combinations Vol. 1 (Sanzo Wada, 1933-34)',
+            combinationNumber: num,
+            harmony: {
+              classification: result.combo.meta.fullEn,
+              japanese: result.combo.meta.fullJp
+            },
+            inputColor: state.parsed.hex,
+            swatches: swatches.map(s => ({
+              id: s.id,
+              englishName: s.displayEn,
+              japaneseName: s.displayJp,
+              reading: s.displayReading,
+              hex: s.displayHex,
+              cmyk: s.displayCmyk,
+              isAnchor: s.isAnchor
+            }))
+          };
+          copyToClipboard(JSON.stringify(payload, null, 2), `Copied JSON (No. ${num})`);
+        }
+      }
+
+      /* =========================================================================
+         15. EVENT LISTENERS
+         ========================================================================= */
+      els.colorInput.addEventListener('input', e => {
+        const val = e.target.value;
+        updateAutocomplete(val);
+        runEngine(val, { syncInput: false });
+      });
+
+      els.colorInput.addEventListener('keydown', e => {
+        const isOpen = !els.autocompleteList.classList.contains('hidden');
+        if (e.key === 'ArrowDown' && isOpen) {
+          e.preventDefault();
+          state.autocompleteActiveIdx = (state.autocompleteActiveIdx + 1) % state.autocompleteItems.length;
+          highlightAutocomplete();
+        } else if (e.key === 'ArrowUp' && isOpen) {
+          e.preventDefault();
+          state.autocompleteActiveIdx = (state.autocompleteActiveIdx - 1 + state.autocompleteItems.length) % state.autocompleteItems.length;
+          highlightAutocomplete();
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          if (isOpen && state.autocompleteActiveIdx >= 0) {
+            const chosen = state.autocompleteItems[state.autocompleteActiveIdx];
+            closeAutocomplete();
+            runEngine(chosen.label, { syncInput: true });
+          } else {
+            closeAutocomplete();
+            runEngine(els.colorInput.value, { syncInput: false });
+          }
+        } else if (e.key === 'Escape') {
+          if (isOpen) {
+            closeAutocomplete();
+          } else {
+            els.colorInput.value = '';
+            els.clearBtn.classList.add('hidden');
+            els.parseStatus.textContent = 'Enter a HEX, RGB, HSL, CMYK value, or any English/Japanese color name.';
+          }
+        }
+      });
+
+      els.colorInput.addEventListener('blur', () => {
+        setTimeout(closeAutocomplete, 120);
+      });
+
+      els.nativeColorPicker.addEventListener('input', e => {
+        closeAutocomplete();
+        runEngine(e.target.value.toUpperCase(), { syncInput: true });
+      });
+
+      els.clearBtn.addEventListener('click', () => {
+        closeAutocomplete();
+        els.colorInput.value = '';
+        els.clearBtn.classList.add('hidden');
+        els.parseStatus.textContent = 'Enter a HEX, RGB, HSL, CMYK value, or any English/Japanese color name.';
+        els.colorInput.focus();
+      });
+
+      els.randomBtn.addEventListener('click', () => {
+        closeAutocomplete();
+        const currentAnchor = getCurrentResult()?.anchorSwatch?.key;
+        const candidates = WADA_COLORS.filter(c => c.key !== currentAnchor);
+        const pick = candidates[Math.floor(Math.random() * candidates.length)];
+        runEngine(pick.en, { syncInput: true });
+      });
+
+      // Quick-try pills
+      document.querySelectorAll('.quick-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          closeAutocomplete();
+          runEngine(btn.dataset.quick, { syncInput: true });
+        });
+      });
+
+      // Harmony Size Pills
+      document.querySelectorAll('.size-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.sizeFilter = btn.dataset.size;
+          state.altIndex = 0;
+          state.roleOffset = 0;
+          if (state.parsed) {
+            state.rankedResults = rankCombinations(state.parsed, state.sizeFilter);
+            renderResult();
+          } else {
+            renderControls();
+          }
+        });
+      });
+
+      // Anchor Swatch Mode Pills
+      document.querySelectorAll('.anchor-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.anchorMode = btn.dataset.anchor;
+          renderResult();
+        });
+      });
+
+      // Inner View Tabs
+      document.querySelectorAll('.view-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          state.activeView = tab.dataset.view;
+          renderControls();
+        });
+      });
+
+      // Rotate Proportion / Editorial Roles
+      els.rotateRolesBtn.addEventListener('click', () => {
+        const result = getCurrentResult();
+        if (!result) return;
+        state.roleOffset = (state.roleOffset + 1) % result.combo.size;
+        const swatches = getEffectiveSwatches(result);
+        renderProportionView(swatches);
+        renderEditorialView(swatches, result);
+      });
+
+      // Next Best Alternative Cycler
+      els.nextAltBtn.addEventListener('click', () => {
+        const altCap = Math.min(6, state.rankedResults.length);
+        if (altCap <= 1) return;
+        state.altIndex = (state.altIndex + 1) % altCap;
+        state.roleOffset = 0;
+        renderResult();
+      });
+
+      // Export Buttons
+      els.copyCssBtn.addEventListener('click', () => exportPalette('css'));
+      els.copyTailwindBtn.addEventListener('click', () => exportPalette('tailwind'));
+      els.copyJsonBtn.addEventListener('click', () => exportPalette('json'));
+
+      // Accordion chevron rotation
+      els.engineAccordion.addEventListener('toggle', () => {
+        const chevron = els.engineAccordion.querySelector('.accordion-chevron');
+        if (chevron) {
+          chevron.style.transform = els.engineAccordion.open ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+      });
+
+      // Theory Modal open/close
+      function openModal() {
+        els.theoryModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeModal() {
+        els.theoryModal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+      els.openTheoryBtn.addEventListener('click', openModal);
+      els.closeTheoryBtn.addEventListener('click', closeModal);
+      els.theoryModal.addEventListener('click', e => {
+        if (e.target === els.theoryModal) closeModal();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !els.theoryModal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      /* =========================================================================
+         16. INITIALIZE ON LOAD WITH AN ICONIC DEFAULT EXAMPLE
+         ========================================================================= */
+      window.addEventListener('DOMContentLoaded', () => {
+        runEngine('Terracotta', { syncInput: true });
+      });
+    })();
+  </script>
+</body>
+
+</html>

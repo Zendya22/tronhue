@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>配色 TRONHUE — Color Combination Engine</title>
+  <meta name="description"
+    content="A minimalist Japanese-editorial color combination engine inspired by Sanzo Wada's A Dictionary of Color Combinations Vol. 1 (Haishoku Soukan, 1933–34)." />
+  <meta name="theme-color" content="#F6F4EE" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Social / Open Graph Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="配色 HAISHOKU — Sanzo Wada Color Combination Engine" />
+  <meta property="og:description"
+    content="Find the single best Sanzo Wada Vol. 1 color combination for any HEX, RGB, HSL, CMYK, or named color using CIEDE2000 perceptual matching." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="配色 HAISHOKU — Sanzo Wada Color Combination Engine" />
+  <meta name="twitter:description"
+    content="Perceptual Sanzo Wada Vol. 1 color combination engine with proportion cards, WCAG contrast pairs, and instant CSS/Tailwind/JSON export." />
+
+  <!-- Optional Editorial Typography with graceful system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+JP:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body class="text-sumi selection:bg-sumi selection:text-washi overflow-x-hidden">
+  <!-- Main Centered Editorial Shell -->
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- Top Editorial Navigation Bar -->
+    <header class="flex items-center justify-between gap-4 pb-6 border-b border-hairline">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <!-- Hanko-inspired Editorial Seal -->
+        <div
+          class="w-10 h-10 shrink-0 rounded-lg border border-seal/40 bg-seal/[0.06] flex items-center justify-center select-none"
+          aria-hidden="true">
+          <span class="font-serif text-seal text-lg font-semibold leading-none">典</span>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-baseline gap-2.5 flex-wrap">
+            <h1 class="font-serif text-xl sm:text-2xl tracking-tight text-sumi font-semibold leading-none">
+              配色 <span class="tracking-[0.14em] text-base sm:text-lg font-medium uppercase ml-1">Haishoku</span>
+            </h1>
+          </div>
+          <p class="text-xs sm:text-[13px] text-ink mt-1 truncate">
+            Sanzo Wada's Best Combination Engine · <span class="font-serif">大正・昭和</span>
+          </p>
+        </div>
+      </div>
+
+      <button id="openTheoryBtn" type="button"
+        class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-hairline bg-paper hover:bg-white hover:border-sumi/30 text-xs font-medium text-sumi transition-colors cursor-pointer"
+        aria-haspopup="dialog">
+        <svg class="w-3.5 h-3.5 text-ink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"
+          aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+        <span>Theory &amp; Notes</span>
+      </button>
+    </header>
+
+    <!-- Hero Search & Input Section -->
+    <section class="mt-7 sm:mt-9" aria-label="Color Input">
+      <div class="relative">
+        <div id="inputShell"
+          class="flex items-center gap-2 sm:gap-3 bg-paper border border-hairline rounded-2xl p-2 sm:p-2.5 shadow-[0_2px_12px_-4px_rgba(28,27,25,0.06)] focus-within:border-sumi/50 focus-within:ring-2 focus-within:ring-sumi/5 transition-all">
+          <!-- Live Integrated Color Picker Swatch -->
+          <label
+            class="relative shrink-0 w-11 h-11 rounded-xl border border-black/10 overflow-hidden cursor-pointer flex items-center justify-center group"
+            title="Pick any color visually">
+            <span id="liveSwatchBg" class="absolute inset-0 transition-colors duration-200"
+              style="background-color: #29869C;"></span>
+            <input id="nativeColorPicker" type="color" value="#29869C" aria-label="Pick a color"
+              class="color-picker-input opacity-0 absolute inset-0 w-full h-full cursor-pointer" />
+            <span
+              class="relative pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity bg-black/45 text-white rounded-full p-1">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+            </span>
+          </label>
+
+          <!-- Main Forgiving Input Field -->
+          <input id="colorInput" type="text" autocomplete="off" spellcheck="false"
+            placeholder="Type HEX, RGB, HSL, CMYK, or any color name (e.g. Terracotta, #1D3557, 蒲色)..."
+            aria-label="Enter any color code or name" aria-autocomplete="list" aria-controls="autocompleteList"
+            class="w-full min-w-0 bg-transparent text-sm sm:text-base text-sumi placeholder:text-ink/55 focus:outline-none py-2 px-1 font-sans" />
+
+          <!-- Clear Button -->
+          <button id="clearBtn" type="button" title="Clear input (Esc)" aria-label="Clear input"
+            class="shrink-0 p-2 rounded-lg text-ink/60 hover:text-sumi hover:bg-sumi/5 transition-colors hidden cursor-pointer">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+
+          <!-- Surprise Me Button -->
+          <button id="randomBtn" type="button" title="Pick a random Sanzo Wada color"
+            class="shrink-0 inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-xl bg-sumi text-washi hover:bg-sumi/90 active:scale-[0.98] text-xs font-medium transition-all cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span class="hidden sm:inline">Surprise Me</span>
+          </button>
+        </div>
+
+        <!-- Inline Validation / Parse Helper Message -->
+        <p id="parseStatus" class="mt-2 px-1 text-xs text-ink min-h-[18px] transition-opacity" aria-live="polite"></p>
+
+        <!-- Autocomplete Dropdown -->
+        <ul id="autocompleteList" role="listbox"
+          class="hidden absolute left-0 right-0 top-[calc(100%-16px)] z-30 bg-paper border border-hairline rounded-2xl shadow-[0_16px_40px_-12px_rgba(28,27,25,0.16)] overflow-hidden divide-y divide-hairline/60 max-h-72 overflow-y-auto">
+        </ul>
+      </div>
+
+      <!-- Quick-Try Pills -->
+      <div class="mt-2.5 flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <span class="text-[11px] uppercase tracking-wider text-ink/70 mr-1 select-none">Try:</span>
+        <button type="button" data-quick="#1D3557"
+          class="quick-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-paper border border-hairline hover:border-sumi/35 text-xs text-sumi transition-colors cursor-pointer">
+          <span class="w-2.5 h-2.5 rounded-full border border-black/10" style="background:#1D3557"></span>
+          <span class="font-mono text-[11px]">#1D3557</span>
+        </button>
+        <button type="button" data-quick="Terracotta"
+          class="quick-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-paper border border-hairline hover:border-sumi/35 text-xs text-sumi transition-colors cursor-pointer">
+          <span class="w-2.5 h-2.5 rounded-full border border-black/10" style="background:#C85A38"></span>
+          <span>Terracotta</span>
+        </button>
+        <button type="button" data-quick="Sage"
+          class="quick-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-paper border border-hairline hover:border-sumi/35 text-xs text-sumi transition-colors cursor-pointer">
+          <span class="w-2.5 h-2.5 rounded-full border border-black/10" style="background:#9CAF88"></span>
+          <span>Sage</span>
+        </button>
+        <button type="button" data-quick="Mustard"
+          class="quick-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-paper border border-hairline hover:border-sumi/35 text-xs text-sumi transition-colors cursor-pointer">
+          <span class="w-2.5 h-2.5 rounded-full border border-black/10" style="background:#D9A426"></span>
+          <span>Mustard</span>
+        </button>
+        <button type="button" data-quick="Benzol Green"
+          class="quick-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-paper border border-hairline hover:border-sumi/35 text-xs text-sumi transition-colors cursor-pointer">
+          <span class="w-2.5 h-2.5 rounded-full border border-black/10" style="background:#008B74"></span>
+          <span>Benzol Green</span>
+        </button>
+        <button type="button" data-quick="Coral"
+          class="quick-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-paper border border-hairline hover:border-sumi/35 text-xs text-sumi transition-colors cursor-pointer">
+          <span class="w-2.5 h-2.5 rounded-full border border-black/10" style="background:#FF7F50"></span>
+          <span>Coral</span>
+        </button>
+        <button type="button" data-quick="蒲色"
+          class="quick-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-paper border border-hairline hover:border-sumi/35 text-xs text-sumi transition-colors cursor-pointer">
+          <span class="w-2.5 h-2.5 rounded-full border border-black/10" style="background:#C85227"></span>
+          <span class="font-serif">蒲色</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Compact Mode Pill Bar (Harmony Size + Anchor Mode) -->
+    <section class="mt-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+      aria-label="Harmony Controls">
+      <!-- Harmony Size Selector -->
+      <div class="pill-scroll inline-flex items-center p-1 rounded-xl bg-hairline/50 border border-hairline self-start"
+        role="radiogroup" aria-label="Harmony Size">
+        <button type="button" data-size="auto"
+          class="size-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">Auto Best</button>
+        <button type="button" data-size="2"
+          class="size-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">2-Color</button>
+        <button type="button" data-size="3"
+          class="size-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">3-Color</button>
+        <button type="button" data-size="4"
+          class="size-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">4-Color</button>
+      </div>
+
+      <!-- Authentic Wada vs Exact Input Swatch Toggle -->
+      <div
+        class="pill-scroll inline-flex items-center p-1 rounded-xl bg-hairline/50 border border-hairline self-start sm:self-auto"
+        role="radiogroup" aria-label="Anchor Swatch Mode">
+        <button type="button" data-anchor="wada"
+          class="anchor-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">Authentic
+          Wada</button>
+        <button type="button" data-anchor="exact"
+          class="anchor-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">My Exact
+          Input</button>
+      </div>
+    </section>
+
+    <!-- SINGLE BEST COMBINATION HERO CARD -->
+    <main id="resultCard"
+      class="mt-4 bg-paper border border-hairline rounded-3xl shadow-[0_12px_36px_-16px_rgba(28,27,25,0.1)] overflow-hidden animate-gentle">
+
+      <!-- Card Header: Combination Number, Wada Harmony Tag & Match Bridge -->
+      <div
+        class="px-5 sm:px-7 pt-5 sm:pt-6 pb-4 border-b border-hairline/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span id="comboNumber"
+              class="font-serif text-2xl sm:text-[26px] font-semibold tracking-tight text-sumi leading-none">No.
+              001</span>
+            <span id="harmonyBadge"
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-washi border border-hairline text-[11px] font-medium text-sumi">
+              Contrasting-Tone · 異色調
+            </span>
+          </div>
+          <p id="harmonySubtitle" class="text-xs text-ink mt-1.5">
+            Pan Contrasting Harmony (汎異色調) · 2-Color Plate
+          </p>
+        </div>
+
+        <!-- Perceptual Match Bridge Badge -->
+        <div id="matchBridge"
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-washi border border-hairline self-start sm:self-auto">
+          <div class="flex items-center -space-x-1">
+            <span id="bridgeInputDot" class="w-4 h-4 rounded-full border border-paper shadow-sm"></span>
+            <span id="bridgeWadaDot" class="w-4 h-4 rounded-full border border-paper shadow-sm"></span>
+          </div>
+          <div class="text-[11px] leading-tight">
+            <span id="bridgeLabel" class="font-medium text-sumi block">Exact Wada Match</span>
+            <span id="bridgeMetrics" class="font-mono text-[10px] text-ink">100% · ΔE 0.0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inner View Mode Tabs (Swatches / Proportion Card / Editorial Preview) -->
+      <div class="px-5 sm:px-7 pt-4 flex items-center justify-between gap-2 flex-wrap">
+        <div class="pill-scroll inline-flex items-center gap-1 border-b border-transparent" role="tablist"
+          aria-label="Combination Visualization">
+          <button type="button" role="tab" data-view="swatches"
+            class="view-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer">
+            Swatches
+          </button>
+          <button type="button" role="tab" data-view="proportion"
+            class="view-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer">
+            Proportion Card <span class="hidden sm:inline font-serif text-[11px] opacity-75">面積比</span>
+          </button>
+          <button type="button" role="tab" data-view="editorial"
+            class="view-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer">
+            Editorial Preview
+          </button>
+        </div>
+
+        <button id="rotateRolesBtn" type="button"
+          class="hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-hairline bg-washi hover:bg-white text-[11px] font-medium text-sumi transition-colors cursor-pointer"
+          title="Cycle which color plays dominant, secondary, and accent roles">
+          <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Rotate Roles</span>
+        </button>
+      </div>
+
+      <!-- View Container -->
+      <div class="p-5 sm:p-7">
+        <!-- 1. Classic Haishoku Swatches View -->
+        <div id="viewSwatches" role="tabpanel">
+          <div id="swatchGrid" class="grid gap-3.5 sm:gap-4"></div>
+          <p class="mt-3 text-[11px] text-ink/80 text-center sm:text-left">
+            Click any swatch chip to copy its HEX code.
+          </p>
+        </div>
+
+        <!-- 2. Wada Proportion Card (Auxiliary Cut-out Card Principle) -->
+        <div id="viewProportion" role="tabpanel" class="hidden">
+          <div id="proportionCanvas"
+            class="w-full h-64 sm:h-72 rounded-2xl overflow-hidden border border-black/10 flex flex-col sm:flex-row shadow-inner">
+          </div>
+          <div id="proportionLegend" class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+          <p
+            class="mt-3 text-[11px] text-ink leading-relaxed bg-washi/80 border border-hairline/80 rounded-xl px-3.5 py-2.5">
+            <span class="font-medium text-sumi">Wada's Area Principle (彩色の量と配色):</span> Equal-area book swatches should
+            rarely be applied in equal proportions. Use a dominant canvas (60%), a supporting mid-field (30%), and a
+            small accent (10%)—like a kimono's subtle <em>han-eri</em> collar. Larger surfaces naturally appear lighter
+            than small chips.
+          </p>
+        </div>
+
+        <!-- 3. Live Editorial / UI Preview Mockup -->
+        <div id="viewEditorial" role="tabpanel" class="hidden">
+          <div id="editorialMockup"
+            class="rounded-2xl overflow-hidden border border-black/10 transition-colors duration-300"></div>
+        </div>
+      </div>
+
+      <!-- Accessibility & Export Strip -->
+      <div
+        class="px-5 sm:px-7 py-4 bg-washi/70 border-t border-hairline flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5">
+        <!-- Best Accessible Text/Background Pair -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="wcagPreviewChip"
+            class="w-10 h-10 shrink-0 rounded-xl border border-black/10 flex items-center justify-center font-serif text-base font-semibold shadow-sm"
+            title="Highest contrast text/background pair in this combination">
+            Aa
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-medium text-sumi">Best Contrast Pair</span>
+              <span id="wcagBadge"
+                class="px-1.5 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-sumi text-washi">AA</span>
+            </div>
+            <p id="wcagDetails" class="text-[11px] text-ink font-mono truncate mt-0.5">7.1:1 · #1C1B19 on #F6F4EE</p>
+          </div>
+        </div>
+
+        <!-- One-Click Export Buttons -->
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-[11px] text-ink mr-1 hidden sm:inline">Export:</span>
+          <button type="button" id="copyCssBtn"
+            class="px-3 py-1.5 rounded-lg bg-paper border border-hairline hover:border-sumi/40 text-xs font-medium text-sumi transition-colors cursor-pointer">
+            CSS Vars
+          </button>
+          <button type="button" id="copyTailwindBtn"
+            class="px-3 py-1.5 rounded-lg bg-paper border border-hairline hover:border-sumi/40 text-xs font-medium text-sumi transition-colors cursor-pointer">
+            Tailwind
+          </button>
+          <button type="button" id="copyJsonBtn"
+            class="px-3 py-1.5 rounded-lg bg-paper border border-hairline hover:border-sumi/40 text-xs font-medium text-sumi transition-colors cursor-pointer">
+            JSON
+          </button>
+          <button type="button" id="copyShareBtn"
+            class="px-3 py-1.5 rounded-lg bg-paper border border-hairline hover:border-sumi/40 text-xs font-medium text-sumi transition-colors cursor-pointer">
+            Share Link
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible "Why This Combination Won" Engine Breakdown -->
+      <details id="engineAccordion" class="border-t border-hairline bg-paper">
+        <summary
+          class="px-5 sm:px-7 py-3.5 flex items-center justify-between cursor-pointer select-none hover:bg-washi/40 transition-colors">
+          <span class="text-xs font-medium text-sumi flex items-center gap-2">
+            <svg class="w-3.5 h-3.5 text-ink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"
+              aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            Why This Combination Won — Perceptual Engine Breakdown
+          </span>
+          <svg class="w-4 h-4 text-ink transition-transform duration-200 accordion-chevron" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </summary>
+        <div id="engineBreakdownBody" class="px-5 sm:px-7 pb-5 pt-1 text-xs text-ink space-y-4"></div>
+      </details>
+
+      <!-- Subtle Footer: Archive Citation & Secondary Alternative Cycler -->
+      <div
+        class="px-5 sm:px-7 py-3 bg-washi/40 border-t border-hairline/80 flex items-center justify-between gap-2 text-[11px] text-ink">
+        <span class="truncate">Source: <em>Haishoku Soukan</em> Vol. 1 · Sanzo Wada (1933–34)</span>
+        <button id="nextAltBtn" type="button"
+          class="shrink-0 inline-flex items-center gap-1 font-medium text-sumi/80 hover:text-sumi underline decoration-hairline underline-offset-4 hover:decoration-sumi transition-colors cursor-pointer">
+          <span id="nextAltLabel">Next Best Alternative (1/5)</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Quiet Colophon -->
+    <footer class="mt-8 pb-6 text-center text-[11px] text-ink/75 space-y-1">
+      <p>Calibrated from Seigensha's <em>A Dictionary of Color Combinations Vol. 1</em> (159 swatches · 348 plates).</p>
+      <p>Perceptual matching powered by CIELAB &amp; CIEDE2000 (<span class="font-mono">ΔE₀₀</span>).</p>
+      <p>A product by pravinux &amp; CIEDE2000 (<span class="font-mono">ΔE₀₀</span>).</p>
+    </footer>
+  </div>
+
+  <!-- Theory & PDF Documentation Modal -->
+  <div id="theoryModal" role="dialog" aria-modal="true" aria-labelledby="theoryModalTitle"
+    class="hidden fixed inset-0 z-50 bg-sumi/45 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div
+      class="bg-paper border border-hairline rounded-3xl max-w-2xl w-full max-h-[86vh] overflow-y-auto shadow-2xl animate-gentle">
+      <div
+        class="sticky top-0 bg-paper/95 backdrop-blur border-b border-hairline px-6 py-4 flex items-center justify-between">
+        <div>
+          <h2 id="theoryModalTitle" class="font-serif text-xl font-semibold text-sumi">
+            配色總鑑 · Sanzo Wada's Color System
+          </h2>
+          <p class="text-xs text-ink mt-0.5">Archive Notes from <em>A Dictionary of Color Combinations Vol. 1</em></p>
+        </div>
+        <button id="closeTheoryBtn" type="button" aria-label="Close modal"
+          class="p-2 rounded-xl text-ink hover:text-sumi hover:bg-washi transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="theoryModalBody" class="px-6 py-5 space-y-5 text-xs sm:text-[13px] leading-relaxed text-ink"></div>
+    </div>
+  </div>
+
+  <!-- Subtle Copy Toast Notification (replaces alert completely) -->
+  <div id="toast" role="status" aria-live="polite"
+    class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-sumi text-washi text-xs font-medium shadow-xl opacity-0 translate-y-2 transition-all duration-200 flex items-center gap-2">
+    <span id="toastDot" class="w-2.5 h-2.5 rounded-full border border-white/30 hidden"></span>
+    <span id="toastText">Copied to clipboard</span>
+  </div>
+  <script defer src="/js/data-colors.js"></script>
+  <script defer src="/js/data-combos.js"></script>
+  <script defer src="/js/data-names.js"></script>
+  <script defer src="/js/math.js"></script>
+  <script defer src="/js/render-views.js"></script>
+  <script defer src="/js/render-panels.js"></script>
+  <script defer src="/js/theory-modal.js"></script>
+  <script defer src="/js/app.js"></script>
+</body>
+
+</html>
